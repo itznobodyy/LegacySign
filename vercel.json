@@ -3,13 +3,24 @@
   "functions": {
     "api/*.js": { "maxDuration": 60 }
   },
+  "headers": [
+    {
+      "source": "/ZetaSign.mobileconfig",
+      "headers": [
+        { "key": "Content-Type", "value": "application/x-apple-aspen-config" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"ZetaSign.mobileconfig\"" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/dns", "destination": "/", "permanent": false },
+    { "source": "/guia", "destination": "/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/esign", "destination": "/index.html" },
     { "source": "/ksign", "destination": "/index.html" },
     { "source": "/sign", "destination": "/index.html" },
     { "source": "/check", "destination": "/index.html" },
-    { "source": "/dns", "destination": "/index.html" },
-    { "source": "/certs", "destination": "/index.html" },
-    { "source": "/guia", "destination": "/index.html" }
+    { "source": "/certs", "destination": "/index.html" }
   ]
 }

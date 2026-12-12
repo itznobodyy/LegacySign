@@ -59,21 +59,15 @@ Explora la sección de KSign y sus opciones correspondientes.
 
 </details>
 <details>
-<summary>🌐 <b>DNS</b></summary>
+<summary>🌐 <b>Inicio</b></summary>
 
-Encuentra los perfiles DNS y la información relacionada con su configuración.
+El botón «Perfil DNS» de Inicio descarga ZetaSign.mobileconfig. El perfil configura el DNS de Cloudflare y añade un acceso directo a ZetaSign. La instalación se confirma en Ajustes de iOS.
 
 </details>
 <details>
 <summary>🔐 <b>Certificados</b></summary>
 
 Consulta los recursos disponibles para los procesos de firma manual.
-
-</details>
-<details>
-<summary>📖 <b>Guías de instalación</b></summary>
-
-Instrucciones para conocer y seguir los procesos de instalación disponibles.
 
 </details>
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ZetaSign</title>
 <meta name="description" content="ZetaSign: OTA install of ESign and KSign with company certificates for iPhone. No PC.">
-<meta name="theme-color" content="#141010">
+<meta name="theme-color" content="#0a0b0f">
 <script>
 (function(){try{
   var t=localStorage.getItem('zs.theme')||'dark';
@@ -14,16 +14,15 @@
   document.documentElement.lang=l;
   document.documentElement.style.colorScheme=t==='dark'?'dark':'light';
   var m=document.querySelector('meta[name="theme-color"]');
-  if(m) m.content=t==='dark'?'#141010':'#fff8f1';
+  if(m) m.content=t==='dark'?'#0a0b0f':'#f6f7fa';
 }catch(e){}})();
 </script>
 
 <!-- ====== ICONOS ====== -->
-<link rel="icon" type="image/png" sizes="32x32" href="/img/icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/img/icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/img/icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="/img/icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-small.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-small.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/icon-small.png">
+<link rel="preload" as="image" href="/img/icon-small.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ZetaSign">
@@ -50,128 +49,201 @@
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#fff8f1;--card:#fff;--ink:#2a1a17;--body:#5b453f;--muted:#8d736b;
---line:#f2ddd2;--acc:#ef4d3f;--acc2:#f5842e;--deep:#c02a22;--mint:#1fae7c;--gold:#e8a33a;
---soft:#ffeade;--d:'Fraunces',Georgia,serif;--h:'Plus Jakarta Sans',system-ui,sans-serif;--f:'Plus Jakarta Sans',system-ui,sans-serif;
---e:cubic-bezier(.22,.8,.24,1);--r:18px}
+  --bg:#f6f7fa;--card:#fff;--ink:#121318;--body:#3b3e49;--muted:#636875;
+  --line:#dee0e7;--soft:#eef0f5;--acc:#d8253a;--deep:#b81830;--acc2:#ea5257;
+  --mint:#1fae7c;--gold:#e8a33a;--nav:rgba(255,255,255,.93);
+  --h:'Plus Jakarta Sans',system-ui,sans-serif;--f:var(--h);--d:'Manrope',var(--h);
+  --e:cubic-bezier(.22,.8,.24,1);--r:16px;--width:1160px;--gutter:clamp(20px,5.5vw,88px)
+}
+[data-theme="dark"]{
+  --bg:#0a0b0f;--card:#131419;--ink:#f8f8fa;--body:#c8cad3;--muted:#a2a5b1;
+  --line:#282930;--soft:#1b1d24;--acc:#ff4857;--deep:#ff6571;--acc2:#fa737a;
+  --nav:rgba(11,12,16,.91)
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--body);font-family:var(--f);font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
-::selection{background:var(--acc);color:#fff}
+body{background:var(--bg);color:var(--body);font-family:var(--f);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+::selection{background:#dc2440;color:white}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:900;opacity:.035;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font-family:inherit}
+[hidden]{display:none!important}
 
-/* ticker */
-.ticker{position:relative;z-index:60;overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#f0573f,#e8402f);color:#fff;font-family:var(--h);font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
-.ticker-window{overflow:hidden;padding:8px 0}
+/* Announcement strip */
+.ticker{overflow:hidden;white-space:nowrap;background:linear-gradient(105deg,#7b0e23,#b81e31 48%,#7b0e23);color:#fff;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.ticker-window{overflow:hidden;padding:7px 0}
 .ticker-track{display:flex;width:max-content;animation:sl var(--ticker-time,65s) linear infinite}
-.ticker-track>span{flex:none;padding-right:1em}
+.ticker-track>span{display:flex;align-items:center;flex:none}
+.ticker-track i{display:inline-block;width:4px;height:4px;margin:0 24px;transform:rotate(45deg);background:#ffb0ae}
 @keyframes sl{to{transform:translateX(calc(-1 * var(--ticker-width,0px)))}}
-.ticker b{color:#ffe2b8}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(255,248,241,.9);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;flex:none}
-.sigil{width:28px;height:28px;flex:none;border-radius:8px;filter:drop-shadow(0 3px 8px rgba(239,77,63,.35))}
-.brand b{font-family:var(--d);font-weight:900;font-size:24px;color:var(--ink);line-height:1;letter-spacing:-.5px}
-.links{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;font-family:var(--h);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:auto}
-.links::-webkit-scrollbar{display:none}
-.links a{position:relative;padding:6px 0;white-space:nowrap;transition:color .25s}
-.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;border-radius:2px;background:var(--acc);transition:width .3s var(--e)}
-.links a:hover,.links a.current{color:var(--deep)}
-.links a:hover::after,.links a.current::after{width:100%}
-.tools{display:flex;gap:6px;flex:none;margin-left:4px}
-.tool{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--body);font-family:var(--h);font-size:11px;font-weight:800;letter-spacing:.06em;cursor:pointer;transition:.25s;line-height:1}
-.tool:hover{color:#fff;background:var(--acc);border-color:var(--acc)}
-.tool svg{width:15px;height:15px}
-.ico-sun{display:none}
-[data-theme="dark"] .ico-sun{display:block}
-[data-theme="dark"] .ico-moon{display:none}
+/* Navigation */
+.nav{position:sticky;top:0;z-index:80;background:var(--nav);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav-inner,.hero-layout,.toolbox{width:min(var(--width),calc(100% - 2 * var(--gutter)));margin-inline:auto}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:74px}
+.brand,.tools,.links,.tool{display:flex;align-items:center}
+.brand{gap:10px}
+.sigil{width:35px;height:38px;object-fit:contain}
+.brand b,.fb{font:800 24px/1 var(--d);color:var(--ink);letter-spacing:-1.25px}
+.links{gap:clamp(18px,2.35vw,36px);font-weight:600;font-size:14px;color:var(--muted)}
+.links a{position:relative;padding:12px 0;transition:color .24s}
+.links a::after{content:"";position:absolute;left:0;bottom:3px;width:100%;height:2px;border-radius:4px;transform:scaleX(0);background:var(--acc);transition:transform .3s var(--e)}
+.links a:hover,.links a.current{color:var(--ink)}
+.links a.current::after{transform:scaleX(1)}
+.tools{gap:8px}
+.tool{justify-content:center;width:39px;height:39px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-size:12px;font-weight:800;cursor:pointer;transition:.24s}
+.tool:hover{border-color:var(--acc);color:var(--acc)}
+.tool svg{width:18px;height:18px}
+.ico-sun,[data-theme="dark"] .ico-moon,.menu-toggle,.menu-toggle svg:last-child,.menu-toggle[aria-expanded="true"] svg:first-of-type{display:none}
+[data-theme="dark"] .ico-sun,.menu-toggle[aria-expanded="true"] svg:last-child{display:block}
+@media(max-width:900px){
+  .nav-inner{min-height:64px;gap:8px}
+  .brand{gap:7px}.brand b{font-size:21px}.sigil{width:30px;height:33px}
+  .menu-toggle{display:flex}
+  .links{display:none;position:absolute;top:100%;inset-inline:0;padding:12px var(--gutter) 20px;background:var(--card);border-block:1px solid var(--line);box-shadow:0 24px 40px #0003;gap:2px;max-height:calc(100vh - 100px);overflow:auto}
+  .links.open{display:grid}
+  .links a{padding:12px 16px;border-radius:10px}
+  .links a.current{background:var(--soft);color:var(--deep)}
+  .links a::after{display:none}
+}
 
-/* views */
+/* Views */
 .view{display:none}
 .view.active{display:block;animation:fade .6s var(--e)}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 
-/* hero */
-.hero{position:relative;text-align:center;padding:64px 20px 110px;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#f0573f 0%,#f9835f 26%,#ffc4a6 58%,var(--bg) 100%)}
-.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.9}
-.drip{position:absolute;left:0;width:100%;height:100px;z-index:2;pointer-events:none}
-.drip-top{top:0}.drip-bottom{bottom:-1px}
-.drip path{fill:var(--bg)}
-.drip-top path{fill:url(#dg)}
-.drop{position:absolute;top:78px;width:9px;height:9px;border-radius:50%;background:#ffd9c9;box-shadow:0 0 10px rgba(255,255,255,.7);z-index:3}
-.drop.a{left:22%;animation:fl 10s 1.4s infinite}.drop.b{left:67%;animation:fl 13s .6s infinite}.drop.c{left:87%;animation:fl 9s 2.6s infinite}
-@keyframes fl{0%{transform:translateY(0) scaleY(.7);opacity:0}12%{opacity:1}70%{transform:translateY(60px) scaleY(1.5);opacity:.9}100%{transform:translateY(120px) scaleY(2.3);opacity:0}}
-.eyebrow{font-family:var(--h);font-size:10.5px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#fff2ea;display:inline-flex;align-items:center;gap:11px;margin-bottom:14px;text-shadow:0 1px 10px rgba(160,40,20,.35)}
-.eyebrow::before,.eyebrow::after{content:"";width:28px;height:2px;border-radius:2px;background:rgba(255,255,255,.65)}
-h1.big{font-family:var(--d);font-weight:900;font-size:clamp(54px,12.5vw,116px);line-height:.92;letter-spacing:-2px;color:#3a1410;text-shadow:0 4px 26px rgba(255,255,255,.45)}
-.sub{max-width:580px;margin:16px auto 0;color:#5c2b22;font-size:18px}
-.sub em{color:#8f1d14;font-style:italic}
-.cta{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:26px}
-.btn{position:relative;display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;transition:.28s var(--e);box-shadow:0 6px 18px -10px rgba(140,60,40,.5)}
-.btn:hover{color:#fff;background:var(--acc);border-color:var(--acc);transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(239,77,63,.85)}
-.btn.solid{background:linear-gradient(135deg,var(--acc),var(--deep));border-color:transparent;color:#fff;box-shadow:0 10px 26px -12px rgba(192,42,34,.9)}
-.btn.solid:hover{background:linear-gradient(135deg,#ff6252,#a8231c)}
-.btn svg{width:14px;height:14px;flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
-.chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7c4a3c;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 7px var(--mint);animation:pl 4s infinite}
-.dot.am{background:var(--gold);box-shadow:0 0 7px var(--gold)}
-@keyframes pl{50%{opacity:.3}}
+/* Home */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 110%,#300a1380,transparent 55%),linear-gradient(105deg,#0b0b10,#020204 70%);border-bottom:1px solid #ffffff14;color:#fff}
+.hero-layout{position:relative;display:flex;align-items:center;min-height:clamp(450px,40vw,540px);padding-block:54px}
+.art{position:absolute;width:62%;right:-6%;top:50%;transform:translateY(-50%);pointer-events:none;z-index:-1;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
+.art img{width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 90%,transparent)}
+.art i{position:absolute;border-radius:100%;width:3px;height:3px;background:#ff988b;box-shadow:0 0 5px 2px #ef2239,0 0 18px 5px #e9002055;animation:ember 12s ease-in-out infinite;left:18%;bottom:30%}
+.art i:nth-of-type(2){left:77%;bottom:32%;animation-delay:-5s}
+.art i:nth-of-type(3){left:62%;bottom:11%;animation-delay:-7s}
+.art i:nth-of-type(4){left:84%;bottom:54%;animation-delay:-9s}
+.art i:nth-of-type(5){left:27%;bottom:66%;animation-delay:-4s}
+@keyframes ember{0%,100%{opacity:0}50%{opacity:.9}100%{transform:translate(16px,-68px)}}
+.hero-copy{width:50%;position:relative}
+.kicker,.compat{display:flex;align-items:center}
+.kicker{gap:11px;color:#ff6570;font-size:11px;line-height:1.5;font-weight:800;text-transform:uppercase;letter-spacing:.17em}
+.pulse{width:7px;height:7px;border-radius:100%;background:#ff4956;box-shadow:0 0 0 5px #ff344526,0 0 16px #ff182e;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.compat{gap:14px;color:#afb1bc;text-transform:none;font-size:12px;letter-spacing:.03em}
+.compat::before{content:"";height:12px;width:1px;background:#ffffff40;margin-left:3px}
+.hero h1{font:800 clamp(76px,8.25vw,115px)/1.1 var(--d);letter-spacing:-.078em;margin:12px 0 16px -.045em}
+.hero h1 span{color:#ff404c;background:linear-gradient(135deg,#ff6767,#ff3745 53%,#c7082e);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding-right:.07em}
+.hero-copy>p{font-size:clamp(16px,1.45vw,19px);letter-spacing:-.015em;line-height:1.62;color:#c5c5cf;max-width:465px;text-wrap:pretty}
+.launch{display:flex;gap:12px;margin-top:30px}
+.launch a,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 15px/1.3 var(--h);letter-spacing:-.01em;border:1px solid #ffffff29;border-radius:13px;min-height:52px;padding:0 clamp(18px,1.9vw,28px);background:linear-gradient(#26262e,#19191f);transition:transform .3s var(--e),border-color .3s,box-shadow .3s;white-space:nowrap;cursor:pointer}
+.launch svg,.btn svg{width:18px;height:18px;flex:none}
+.launch #dlProfile{background:#0c0c1199;color:#f2f2f5}
+.launch .launch-primary,.btn.solid{color:white;background:linear-gradient(155deg,#f83b48,#cc0d2d);border-color:#ff636c88;box-shadow:0 6px 24px #f8223933}
+.launch a:hover,.btn:hover{transform:translateY(-3px);border-color:#ff6570;box-shadow:0 8px 28px #ff38402e}
+.launch a:active,.btn:active{transform:translateY(1px)}
+#profileInfo{display:flex;gap:8px;align-items:flex-start;margin-top:18px;max-width:425px;font-size:12.5px;color:#a9a9b4;line-height:1.6;text-wrap:pretty}
+#profileInfo svg{width:15px;height:15px;flex:none;margin-top:3px}
+.toolbox{padding-top:clamp(30px,3.3vw,52px)}
+.toolbox h2{font:800 clamp(24px,2.3vw,32px)/1.3 var(--d);letter-spacing:-.055em;color:var(--ink);display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.toolbox h2::before{content:"";width:4px;height:.86em;border-radius:4px;background:var(--acc)}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.shortcut{position:relative;isolation:isolate;overflow:hidden;display:block;border-radius:20px;padding:clamp(20px,2vw,28px);border:1px solid var(--line);background:radial-gradient(ellipse 80% 100% at 0 0,rgba(var(--rgb),.115),transparent),var(--card);transition:transform .35s var(--e),border-color .35s}
+.shortcut::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 10px,rgba(var(--rgb),.12) 10px 11px);mask-image:radial-gradient(ellipse 52% 96% at 100% 0,#000,transparent);-webkit-mask-image:radial-gradient(ellipse 52% 96% at 100% 0,#000,transparent)}
+.to-sign{--rgb:244,62,82;--hue:var(--deep)}
+.to-check{--rgb:65,137,255;--hue:#346cd1}
+.to-certs{--rgb:179,103,255;--hue:#8c43be}
+[data-theme="dark"] .to-check{--hue:#77b0ff}
+[data-theme="dark"] .to-certs{--hue:#c192ff}
+.tool-icon{display:grid;place-items:center;width:50px;height:50px;color:var(--hue);border-radius:15px;background:rgba(var(--rgb),.11);border:1px solid rgba(var(--rgb),.26)}
+.tool-icon svg{width:26px;height:26px}
+.tool-arrow{position:absolute;right:24px;top:24px;width:20px;color:var(--muted);transition:transform .3s,color .3s}
+.shortcut h3{margin:20px 0 6px;font:800 21px/1.3 var(--d);color:var(--ink);letter-spacing:-.04em}
+.shortcut p{color:var(--muted);font-size:14px;line-height:1.6;max-width:32ch}
+.shortcut:hover{border-color:rgba(var(--rgb),.55);transform:translateY(-4px)}
+.shortcut:hover .tool-arrow{color:var(--hue);transform:translate(3px,-3px)}
+@media(min-width:851px) and (max-width:1050px){
+  .hero-copy{width:55%}.art{width:58%;right:-7%}
+  .launch{gap:8px}.launch a{padding:0 16px;font-size:14px}
+  .hero-copy>p{max-width:375px}
+}
+@media(max-width:850px){
+  .hero-layout{flex-direction:column;padding-block:12px 32px}
+  .art{position:relative;top:auto;right:auto;transform:none;width:min(97vw,400px);margin-bottom:-6px}
+  .hero-copy{width:100%;text-align:center}
+  .hero h1{font-size:clamp(57px,14.5vw,80px);margin:8px auto 12px}
+  .hero-copy>p{margin:auto;font-size:16px;text-wrap:balance}
+  .kicker,.launch{justify-content:center}
+  .launch{margin-top:22px}
+  #profileInfo{margin:14px auto 0;justify-content:center;text-wrap:balance;font-size:12px}
+  #profileInfo svg{display:none}
+  .tool-grid{grid-template-columns:1fr;gap:12px}
+  .shortcut{display:grid;grid-template-columns:46px 1fr 17px;column-gap:16px;align-items:center;padding:20px;border-radius:16px}
+  .tool-icon{width:46px;height:46px;grid-row:1/3}
+  .tool-arrow{position:static;grid-row:1/3;grid-column:3;width:17px}
+  .shortcut h3{font-size:18px;margin:0 0 4px}
+  .shortcut p{max-width:none;font-size:13px;grid-column:2}
+}
+@media(max-width:490px){
+  .art{width:min(92vw,338px)}
+  .kicker{font-size:10px;letter-spacing:.12em}
+  .launch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .launch a{min-height:48px;font-size:15px;padding:0 12px}
+  #dlProfile{grid-column:1/-1}
+  .hero-copy>p{font-size:15px}
+  .tools{gap:6px}
+  .shortcut{padding:17px;column-gap:12px}
+}
+
+@media(max-width:490px) and (max-height:680px){
+  .art{width:clamp(155px,34vh,245px)}
+  .launch{margin-top:16px}
+  .hero-layout{padding-block:8px 24px}
+}
+
+/* Shared actions */
+.eyebrow{font:800 11px/1.5 var(--h);text-transform:uppercase;letter-spacing:.15em;color:var(--acc)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--card);color:var(--ink);border-color:var(--line);font-size:14px;min-height:44px;padding:9px 16px;white-space:normal}
 
 /* layout */
 .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-section.blk{padding:56px 0 6px}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:24px;border-bottom:2px solid var(--line)}
-.head h2{font-family:var(--d);font-weight:900;font-size:clamp(22px,4vw,32px);letter-spacing:-.6px;color:var(--ink);line-height:1.12}
+.head h2{font-family:var(--d);font-weight:800;font-size:clamp(22px,4vw,32px);letter-spacing:-.6px;color:var(--ink);line-height:1.12}
 .head h2 small{display:block;font-family:var(--h);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:7px}
 .head p{color:var(--muted);font-size:15px;max-width:400px}
 
 /* logos */
 .emb{width:88px;height:88px;object-fit:contain;border-radius:22px}
-.tile .emb{margin-bottom:14px;box-shadow:0 10px 22px -12px rgba(160,50,30,.55)}
-.phead .emb{width:104px;height:104px;flex:none;box-shadow:0 14px 28px -14px rgba(160,50,30,.6)}
-
-/* tiles */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.tile{position:relative;display:flex;flex-direction:column;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:.32s var(--e);overflow:hidden;box-shadow:0 8px 22px -18px rgba(120,60,40,.7)}
-.tile:hover{transform:translateY(-5px);border-color:#f6b7a3;box-shadow:0 24px 40px -22px rgba(200,70,45,.55)}
-.tile h3{font-family:var(--h);font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
-.tile p{font-size:15px;color:var(--muted);margin-bottom:16px}
-.tile .go{margin-top:auto;font-family:var(--h);font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:7px}
-.tile .go::after{content:"→";transition:transform .3s}
-.tile:hover .go::after{transform:translateX(5px)}
-.tile.dns-t{background:linear-gradient(150deg,#fff3e2,#fffdf9);border-color:#f6d9a8}
+.phead .emb{width:104px;height:104px;flex:none;box-shadow:0 10px 30px -12px #1476ff55}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
 .steps.col{grid-template-columns:1fr}
 .step{position:relative;padding:20px 18px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);counter-increment:s}
-.step::before{content:counter(s,decimal-leading-zero);position:absolute;top:8px;right:14px;font-family:var(--d);font-weight:900;font-size:28px;color:#fbd0bf;line-height:1}
+.step::before{content:counter(s,decimal-leading-zero);position:absolute;top:12px;right:14px;font-family:var(--d);font-weight:800;font-size:22px;color:var(--muted);line-height:1}
 .step h4{font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:6px;padding-right:30px}
 .step p{font-size:14.5px;color:var(--muted)}
-.step code{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--deep);background:#ffeade;padding:1px 5px;border-radius:5px}
+.step code{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--deep);background:var(--soft);padding:1px 5px;border-radius:5px}
 
 /* note */
-.note{display:flex;gap:13px;padding:18px;background:#fff1e8;border:1px solid #f9cdb9;border-left:4px solid var(--acc);border-radius:14px;margin-top:24px}
-.note p{font-size:15px;color:#6b4137}
+.note{display:flex;gap:13px;padding:18px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;margin-top:24px}
+.note p{font-size:15px;color:var(--body)}
 .note b{color:var(--ink)}
 .note.amber{background:#fff8e6;border-color:#f6dfa8;border-left-color:var(--gold)}
 .note a{color:var(--deep);text-decoration:underline;text-underline-offset:2px}
 
 /* page head */
+[data-view="sign"] .phead,[data-view="check"] .phead{max-width:820px}
+[data-view="certs"] .phead{max-width:900px}
 .phead{position:relative;display:flex;align-items:center;gap:22px;padding:40px 20px 26px;max-width:1060px;margin:0 auto;overflow:hidden}
-.phead::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 240px at 6% 50%,#ffe3d3,transparent 72%);z-index:-1}
 .phead .k{min-width:0}
 .phead .eyebrow{display:block;margin-bottom:6px;color:var(--acc);text-shadow:none}
 .phead .eyebrow::before,.phead .eyebrow::after{display:none}
-.phead h1{font-family:var(--d);font-weight:900;font-size:clamp(38px,8.5vw,66px);line-height:.98;letter-spacing:-1.5px;color:var(--ink)}
-.phead p{color:var(--muted);font-size:15px;max-width:460px;margin-top:8px}
+.phead h1{font-family:var(--d);font-weight:800;font-size:clamp(36px,6vw,56px);line-height:1.15;letter-spacing:-.055em;color:var(--ink)}
+.phead p{color:var(--muted);font-size:16px;max-width:640px;margin-top:8px}
 .phead .cta{justify-content:flex-start;margin-top:14px}
 @media(max-width:560px){.phead{flex-direction:column;text-align:center;gap:12px;padding-top:30px}.phead .emb{width:82px;height:82px;border-radius:18px}.phead p{margin-inline:auto}.phead .cta{justify-content:center}}
 
@@ -179,73 +251,57 @@ section.blk{padding:56px 0 6px}
 .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:20px}
 .bar .cnt{font-family:var(--h);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .bar .cnt b{color:var(--acc)}
-.bar .cnt a{color:var(--deep);text-decoration:underline}
+.bar .cnt a{color:var(--deep);text-underline-offset:3px;text-decoration:underline}
 .search{position:relative;flex:1;min-width:200px;max-width:330px}
-.search input{width:100%;padding:10px 14px 10px 36px;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--ink);font-family:var(--f);font-size:15px;outline:none;transition:.25s}
+.search input{width:100%;padding:10px 14px 10px 36px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-family:var(--f);font-size:16px;outline:none;transition:.25s}
 .search input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(239,77,63,.13)}
-.search input::placeholder{color:#b39a91}
-.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:13px;height:13px;stroke:#b39a91}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:13px;height:13px;stroke:var(--muted)}
 
 /* grid cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px;padding-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(232px,100%),1fr));gap:16px;padding-bottom:20px}
 .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.3s var(--e);box-shadow:0 8px 20px -18px rgba(120,60,40,.7)}
-.card:hover{transform:translateY(-5px);border-color:#f6b7a3;box-shadow:0 22px 38px -22px rgba(200,70,45,.55)}
-.card .thumb{position:relative;height:96px;display:grid;place-items:center;background:radial-gradient(120px 90px at 50% 40%,#ffe6d7,#fffaf5);overflow:hidden;border-bottom:1px solid var(--line)}
+.card:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 22px 38px -22px rgba(200,70,45,.55)}
+.card .thumb{position:relative;height:96px;display:grid;place-items:center;background:radial-gradient(140px 100px at 50% 30%,#1476ff20,transparent),var(--soft);overflow:hidden;border-bottom:1px solid var(--line)}
 .card .thumb .emb{width:64px;height:64px;border-radius:16px;transition:transform .45s var(--e);box-shadow:0 8px 18px -10px rgba(160,50,30,.6)}
 .card:hover .thumb .emb{transform:scale(1.08) rotate(-2deg)}
 .badge{position:absolute;top:8px;right:8px;font-family:var(--h);font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;z-index:2}
 .badge.new{color:#fff;background:var(--acc)}
 .card .body{padding:13px;display:flex;flex-direction:column;flex:1}
 .card .body b{font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);line-height:1.25}
-.card .body span{font-size:13.5px;color:var(--muted);font-style:italic;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
-.row{display:flex;gap:6px;margin-top:13px}
-.install{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:10px;color:#fff;background:linear-gradient(135deg,var(--acc),var(--deep));border:0;border-radius:10px;transition:.25s}
-.install:hover{background:linear-gradient(135deg,#ff6252,#a8231c)}
+.card .body span{font-size:14px;color:var(--body);display:block;overflow-wrap:anywhere;margin-top:4px}
+.row{display:flex;gap:6px;margin-top:auto;padding-top:16px}
+.install{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-family:var(--h);font-size:13px;font-weight:700;min-height:42px;padding:10px;color:#fff;background:linear-gradient(135deg,#e62b3c,#c60f30);border:0;border-radius:10px;transition:.25s}
+.install:hover{background:linear-gradient(135deg,#fb3a48,#b30627)}
 .install svg{width:12px;height:12px}
 .empty{grid-column:1/-1;text-align:center;padding:42px;color:var(--muted);font-style:italic;border:2px dashed var(--line);border-radius:var(--r)}
 
-/* panel */
-.panel{margin-top:6px;padding:24px;background:linear-gradient(140deg,#fff2e8,#fffdfa);border:1px solid #f9cdb9;border-left:4px solid var(--acc);border-radius:var(--r)}
-.panel h3{font-family:var(--h);font-size:13.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
-.panel p{font-size:15px;color:var(--muted);margin-bottom:16px}
-.panel code{font-family:ui-monospace,monospace;font-size:13px;color:var(--deep);background:#ffeade;padding:1px 5px;border-radius:5px}
-.acts{display:flex;gap:9px;flex-wrap:wrap}
-
 /* rows (certs) */
 .rows{display:flex;flex-direction:column;gap:8px}
-.rowitem{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-left:3px solid #fbd0bf;border-radius:12px;transition:.25s}
-.rowitem:hover{background:#fffaf6;border-left-color:var(--acc);border-color:#f6b7a3}
+.rowitem{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;transition:.25s}
+.rowitem:hover{background:var(--card);border-left-color:var(--acc);border-color:var(--acc)}
 .rowitem .n{flex:1;min-width:0}
 .rowitem .n b{display:block;font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .rowitem .n span{font-size:13px;color:var(--muted);font-style:italic}
 .pw{font-family:ui-monospace,monospace;font-size:11px;color:#7a5a12;background:#fff5d9;border:1px dashed #edcd8a;border-radius:8px;padding:5px 9px;white-space:nowrap;cursor:pointer;transition:.25s}
 .pw:hover{background:#ffe6ad}
 .dl{width:38px;height:38px;flex:none;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line);border-radius:10px;transition:.25s}
-.dl:hover{color:#fff;background:linear-gradient(135deg,var(--acc),var(--deep));border-color:transparent}
+.dl:hover{color:#fff;background:linear-gradient(135deg,#e62b3c,#c60f30);border-color:transparent}
 .dl svg{width:14px;height:14px}
 @media(max-width:560px){.rowitem{flex-wrap:wrap}.pw{order:3}}
 
-/* faq */
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:16px 30px 16px 0;position:relative;font-family:var(--h);font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);transition:color .25s}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--acc);font-weight:700}
-.faq details[open] summary::after{content:"–"}
-.faq summary:hover{color:var(--acc)}
-.faq p{padding:0 0 18px;color:var(--muted);font-size:15.5px;max-width:740px}
-
 /* warn */
-.warn{max-width:1060px;margin:0 auto;padding:0 20px}
-.warn-box{display:none;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;background:#fff1e8;border:1px solid #f9cdb9;border-left:4px solid var(--acc);border-radius:12px}
+div.view>.warn{max-width:1060px;margin:0 auto;padding:0 20px}
+div.view>.warn{margin-bottom:22px}
+.warn-box{display:none;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px}
 .warn-box.show{display:flex}
-.warn-box p{font-size:15px;color:#6b4137}
+.warn-box p{font-size:15px;color:var(--body)}
 .warn-box b{color:var(--ink)}
 .warn-x{margin-left:auto;background:none;border:0;color:var(--muted);font-size:19px;cursor:pointer;line-height:1}
 
 /* footer */
-footer{margin-top:64px;padding:44px 20px 34px;border-top:1px solid var(--line);background:linear-gradient(180deg,#fff1e6,transparent);text-align:center}
-.fb{font-family:var(--d);font-weight:900;font-size:32px;color:var(--ink);letter-spacing:-1px}
-.fl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0 18px;font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+footer{margin-top:40px;padding:26px 20px 26px;border-top:1px solid var(--line);background:var(--bg);text-align:center}
+.fl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0 18px;font-family:var(--h);font-size:13px;font-weight:600;color:var(--muted)}
 .fl a:hover{color:var(--acc)}
 .disc{font-size:13px;color:var(--muted);max-width:700px;margin:0 auto;line-height:1.7}
 .disc b{color:var(--body)}
@@ -261,7 +317,7 @@ footer{margin-top:64px;padding:44px 20px 34px;border-top:1px solid var(--line);b
 .sheet ol li{margin-bottom:6px}
 .mono{font-family:ui-monospace,monospace;font-size:10.5px;color:var(--deep);word-break:break-all;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:13px;max-height:100px;overflow:auto;-webkit-user-select:all;user-select:all}
 .close{position:absolute;top:12px;right:12px;width:28px;height:28px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:50%;color:var(--muted);cursor:pointer}
-.close:hover{color:var(--deep);border-color:#f6b7a3}
+.close:hover{color:var(--deep);border-color:var(--acc)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:1100;background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:.35s var(--e);pointer-events:none;box-shadow:0 16px 34px -16px rgba(0,0,0,.7)}
 .toast.on{transform:translate(-50%,0);opacity:1}
 
@@ -269,10 +325,10 @@ footer{margin-top:64px;padding:44px 20px 34px;border-top:1px solid var(--line);b
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .scard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden;box-shadow:0 8px 22px -20px rgba(120,60,40,.7)}
 .shead{width:100%;display:flex;align-items:center;gap:10px;padding:16px 18px;background:none;border:0;cursor:pointer;text-align:left}
-.snum{font-family:var(--h);font-weight:800;font-size:10px;letter-spacing:.14em;color:#e59a85}
+.snum{font-family:var(--h);font-weight:800;font-size:10px;letter-spacing:.14em;color:var(--deep)}
 .shead h3{font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .stag{font-family:var(--h);font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:6px;margin-left:auto;white-space:nowrap}
-.stag.req{background:#b06bff;color:#fff}
+.stag.req{background:#c5203a;color:#fff}
 .stag.opt{background:var(--soft);color:var(--deep)}
 .chev{width:14px;height:14px;flex:none;stroke:var(--muted);fill:none;stroke-width:2;transition:transform .25s}
 .scard.collapsed .chev{transform:rotate(-90deg)}
@@ -281,30 +337,30 @@ footer{margin-top:64px;padding:44px 20px 34px;border-top:1px solid var(--line);b
 .seg2{display:inline-flex;gap:4px;padding:3px;background:var(--soft);border-radius:10px;margin-bottom:12px}
 .sbtn{border:0;background:none;font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 18px;border-radius:8px;color:var(--muted);cursor:pointer}
 .sbtn.on{background:var(--card);color:var(--acc);box-shadow:0 2px 8px -4px rgba(120,60,40,.5)}
-.sdrop{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:26px 16px;border:2px solid #f3c3b0;border-radius:14px;background:#fffaf6;cursor:pointer;transition:.25s}
-.sdrop:hover,.sdrop.over{border-color:var(--acc);background:#fff1e8}
+.sdrop{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:26px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;transition:.25s}
+.sdrop:hover,.sdrop.over{border-color:var(--acc);background:var(--soft)}
 .sdrop svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8}
 .sdrop b{font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 .sdrop span{font-size:14px;color:var(--muted)}
-.sdrop small{font-family:ui-monospace,monospace;font-size:11px;color:#a98d82;background:var(--soft);padding:5px 12px;border-radius:8px;margin-top:4px;max-width:100%}
+.sdrop small{font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);background:var(--soft);padding:5px 12px;border-radius:8px;margin-top:4px;max-width:100%}
 .urlrow{display:flex;gap:8px}
 .urlrow input{flex:1;min-width:0;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--ink);outline:none;font-family:var(--f)}
 .urlrow input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(239,77,63,.12)}
 .files{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .files:empty{display:none}
-.filerow{display:flex;align-items:center;gap:11px;padding:12px 14px;background:#fffaf6;border:1px solid var(--line);border-radius:12px}
+.filerow{display:flex;align-items:center;gap:11px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .filerow .fi{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--soft)}
 .filerow .fi svg{width:15px;height:15px;stroke:var(--acc);fill:none;stroke-width:1.8}
 .filerow .fn{flex:1;min-width:0}
 .filerow .fn b{display:block;font-family:var(--h);font-size:12px;font-weight:700;color:var(--ink);word-break:break-all}
 .filerow .fn span{font-size:12.5px;color:var(--muted)}
 .filerow .fx{width:26px;height:26px;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);border-radius:8px;color:var(--muted);cursor:pointer;font-size:15px;line-height:1}
-.filerow .fx:hover{color:var(--deep);border-color:#f6b7a3}
+.filerow .fx:hover{color:var(--deep);border-color:var(--acc)}
 .filerow.ok{border-color:#bfe8d4;background:#f3fbf7}
 .filerow.ok .fi{background:#dcf4e8}
 .filerow.bad{border-color:#f6c6bd;background:#fff4f1}
 .addmore{display:block;text-align:center;width:100%;margin-top:10px;padding:11px;border:1px dashed var(--line);background:none;border-radius:10px;font-family:var(--h);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer}
-.addmore:hover{color:var(--acc);border-color:#f3c3b0}
+.addmore:hover{color:var(--acc);border-color:var(--line)}
 .field{margin-top:14px}
 .field label{display:flex;justify-content:space-between;gap:10px;font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .pwrow{display:flex;gap:8px}
@@ -313,7 +369,7 @@ footer{margin-top:64px;padding:44px 20px 34px;border-top:1px solid var(--line);b
 .pwrow input.secret-input.revealed{-webkit-text-security:none}
 .pwrow input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(239,77,63,.12)}
 .pwrow button{width:46px;flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;color:var(--muted);cursor:pointer;display:grid;place-items:center}
-.pwrow button:hover{color:var(--acc);border-color:#f6b7a3}
+.pwrow button:hover{color:var(--acc);border-color:var(--acc)}
 details.adv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
 details.adv summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px 18px;cursor:pointer}
 details.adv summary::-webkit-details-marker{display:none}
@@ -321,25 +377,25 @@ details.adv summary .t{font-family:var(--h);font-size:11.5px;font-weight:800;let
 details.adv summary .chev{transform:rotate(-90deg);margin-left:auto}
 details.adv[open] summary .chev{transform:rotate(90deg)}
 details.adv .inner{padding:0 18px 18px}
-.hint{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:12px;background:#fff1e8;border:1px solid #f9cdb9;border-left:4px solid var(--acc);font-size:14.5px;color:#6b4137;margin-bottom:12px}
+.hint{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:12px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--acc);font-size:14.5px;color:var(--body);margin-bottom:12px}
 .hint.ok{background:#eefaf3;border-color:#bfe8d4;border-left-color:var(--mint);color:#17684a}
 .hint svg{width:16px;height:16px;flex:none;margin-top:2px;stroke:currentColor;fill:none;stroke-width:2}
-.signbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--h);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:20px;border:0;border-radius:14px;color:#fff;background:linear-gradient(135deg,#f2415f,#b02de0);cursor:pointer;transition:.25s;box-shadow:0 12px 28px -16px rgba(176,45,224,.9)}
-.signbtn:disabled{background:var(--soft);color:#c0a79c;box-shadow:none;cursor:not-allowed}
+.signbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--h);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:20px;border:0;border-radius:14px;color:#fff;background:linear-gradient(135deg,#e62b3c,#c60f30);cursor:pointer;transition:.25s;box-shadow:0 12px 28px -16px rgba(203,15,48,.6)}
+.signbtn:disabled{background:var(--soft);color:var(--muted);box-shadow:none;cursor:not-allowed}
 .signbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 .signedbox{display:none;margin-top:16px;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:0 8px 22px -20px rgba(120,60,40,.7)}
 .signedbox.on{display:block}
 .signedbox h3{font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
-.signmore{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:9px;padding:16px;border:0;border-radius:12px;background:linear-gradient(135deg,#f2415f,#b02de0);color:#fff;font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.signmore{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:9px;padding:16px;border:0;border-radius:12px;background:linear-gradient(135deg,#e62b3c,#c60f30);color:#fff;font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .signmore svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
 .detail{display:none;margin-top:16px;padding:26px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-align:center}
 .detail.on{display:block}
 .dicon{width:88px;height:88px;margin:0 auto 14px;border-radius:20px;background:var(--soft);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
 .dicon img{width:100%;height:100%;object-fit:cover}
-.detail h3{font-family:var(--d);font-weight:900;font-size:26px;color:var(--ink);line-height:1.1;word-break:break-word}
+.detail h3{font-family:var(--d);font-weight:800;font-size:26px;color:var(--ink);line-height:1.1;word-break:break-word}
 .detail .dv{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted);margin-top:6px}
-.detail .db{font-family:ui-monospace,monospace;font-size:12px;color:#a98d82;margin-top:3px;word-break:break-all}
-.dinstall{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:18px;border:0;border-radius:14px;background:linear-gradient(135deg,#f2415f,#b02de0);color:#fff;font-family:var(--h);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 30px -16px rgba(176,45,224,.95);text-decoration:none}
+.detail .db{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);margin-top:3px;word-break:break-all}
+.dinstall{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:18px;border:0;border-radius:14px;background:linear-gradient(135deg,#e62b3c,#c60f30);color:#fff;font-family:var(--h);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 30px -16px rgba(176,45,224,.95);text-decoration:none}
 .dinstall svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
 .dbtn{width:100%;display:flex;align-items:center;justify-content:center;margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .dbtn:hover{border-color:var(--acc);color:var(--acc)}
@@ -350,7 +406,7 @@ details.adv .inner{padding:0 18px 18px}
 .qrbox.on{display:block}
 .qrbox img{width:100%;max-width:230px;margin:0 auto;border-radius:8px}
 .dnote{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
-.dwarn{margin-top:12px;padding:11px 13px;border-radius:10px;background:#fff1e8;border:1px solid #f9cdb9;border-left:3px solid var(--acc);font-size:13.5px;color:#6b4137;text-align:left}
+.dwarn{margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--acc);font-size:13.5px;color:var(--body);text-align:left}
 .dbrand{margin-top:14px;font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
 .dbrand b{color:var(--acc)}
 .dback{margin-top:16px;background:none;border:0;font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer}
@@ -364,75 +420,37 @@ details.adv .inner{padding:0 18px 18px}
 .ovl p.err{color:var(--deep);word-break:break-word;margin-bottom:14px}
 .ovl .btn{width:100%;justify-content:center}
 
-@media(max-width:560px){.links{gap:12px;font-size:9.5px;letter-spacing:.04em}.brand b{font-size:21px}}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
-/* ================= DARK ================= */
-[data-theme="dark"]{
---bg:#141010;--card:#1e1717;--ink:#f7ede5;--body:#cbb9af;--muted:#9c8b81;
---line:#342725;--acc:#ff6a56;--acc2:#ffa04a;--deep:#ff8873;--soft:#2a1c1a}
-[data-theme="dark"] .grain{opacity:.05;mix-blend-mode:screen}
-[data-theme="dark"] .ticker{background:linear-gradient(90deg,#a5231a,#7d1a13)}
-[data-theme="dark"] .nav{background:rgba(20,16,16,.9)}
-[data-theme="dark"] .hero{background:linear-gradient(180deg,#8c2415 0%,#5e1a11 30%,#2b1815 64%,var(--bg) 100%)}
-[data-theme="dark"] h1.big{color:#fff2e8;text-shadow:0 4px 26px rgba(0,0,0,.45)}
-[data-theme="dark"] .sub{color:#e6cdc2}
-[data-theme="dark"] .sub em{color:#ffb3a2}
-[data-theme="dark"] .eyebrow{color:#ffd9ce;text-shadow:none}
-[data-theme="dark"] .btn{background:var(--card);color:var(--ink);box-shadow:none}
-[data-theme="dark"] .btn:hover{color:#fff}
-[data-theme="dark"] .btn.solid{background:linear-gradient(135deg,#ef4d3f,#a8231c);color:#fff}
-[data-theme="dark"] .chip{background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.14);color:#e0c6ba}
-[data-theme="dark"] .sky{opacity:.45}
-[data-theme="dark"] .drop{background:#ffd9c9}
-[data-theme="dark"] .tile.dns-t{background:linear-gradient(150deg,#2a2018,#1e1717);border-color:#4a3a22}
-[data-theme="dark"] .step::before{color:#4a2a24}
-[data-theme="dark"] .step code,[data-theme="dark"] .panel code{background:#33201d;color:#ffb3a2}
-[data-theme="dark"] .note{background:#2a1b17;border-color:#4a2f28;border-left-color:var(--acc)}
-[data-theme="dark"] .note p{color:#dcc6ba}
-[data-theme="dark"] .note.amber{background:#2a2418;border-color:#4a3f22;border-left-color:var(--gold)}
-[data-theme="dark"] .phead::before{background:radial-gradient(620px 240px at 6% 50%,#3a1d16,transparent 72%)}
-[data-theme="dark"] .bar .cnt a,[data-theme="dark"] .note a,[data-theme="dark"] .mono{color:#ffa695}
-[data-theme="dark"] .search input{background:#1a1414}
-[data-theme="dark"] .search input::placeholder{color:#7d6d65}
-[data-theme="dark"] .search svg{stroke:#7d6d65}
-[data-theme="dark"] .card .thumb{background:radial-gradient(120px 90px at 50% 40%,#3a221c,#1a1414)}
-[data-theme="dark"] .panel{background:linear-gradient(140deg,#2c1d18,#1c1514);border-color:#4a2f28}
-[data-theme="dark"] .rowitem{border-left-color:#4a2a24;border-color:var(--line)}
-[data-theme="dark"] .rowitem:hover{background:#241b19;border-color:#5a3a30}
 [data-theme="dark"] .pw{background:#2f2716;border-color:#5a4a24;color:#e8c876}
 [data-theme="dark"] .pw:hover{background:#3d3218}
 [data-theme="dark"] .dl{color:var(--muted)}
-[data-theme="dark"] .warn-box{background:#2a1b17;border-color:#4a2f28}
-[data-theme="dark"] .warn-box p{color:#dcc6ba}
-[data-theme="dark"] footer{background:linear-gradient(180deg,#241816,transparent)}
 [data-theme="dark"] .modal{background:rgba(0,0,0,.7)}
-[data-theme="dark"] .close{background:#241b19}
-[data-theme="dark"] .toast{background:#f7ede5;color:#141010}
-[data-theme="dark"] .tool:hover{color:#141010}
-[data-theme="dark"] .sdrop{background:#1a1414;border-color:#4a2f28}
-[data-theme="dark"] .sdrop:hover,[data-theme="dark"] .sdrop.over{background:#2a1b17;border-color:var(--acc)}
-[data-theme="dark"] .seg2{background:#2a1c1a}
-[data-theme="dark"] .sbtn.on{background:#1a1414}
-[data-theme="dark"] .urlrow input,[data-theme="dark"] .pwrow input{background:#1a1414}
-[data-theme="dark"] .hint{background:#2a1b17;border-color:#4a2f28;color:#dcc6ba}
+[data-theme="dark"] .close{background:var(--soft)}
+[data-theme="dark"] .toast{background:var(--ink);color:var(--bg)}
+[data-theme="dark"] .sdrop{background:var(--bg);border-color:var(--line)}
+[data-theme="dark"] .sdrop:hover,[data-theme="dark"] .sdrop.over{background:var(--soft);border-color:var(--acc)}
+[data-theme="dark"] .seg2{background:var(--soft)}
+[data-theme="dark"] .sbtn.on{background:var(--bg)}
+[data-theme="dark"] .urlrow input,[data-theme="dark"] .pwrow input{background:var(--bg)}
+[data-theme="dark"] .hint{background:var(--soft);border-color:var(--line);color:var(--body)}
 [data-theme="dark"] .hint.ok{background:#14251d;border-color:#245039;border-left-color:var(--mint);color:#7fd8b0}
-[data-theme="dark"] .filerow{background:#1a1414}
+[data-theme="dark"] .filerow{background:var(--bg)}
 [data-theme="dark"] .filerow.ok{background:#14251d;border-color:#245039}
 [data-theme="dark"] .filerow.ok .fi{background:#1c3a2b}
 [data-theme="dark"] .filerow.bad{background:#2a1714;border-color:#5a2f28}
-[data-theme="dark"] .signbtn:disabled{background:#2a1c1a;color:#7d6d65}
+[data-theme="dark"] .signbtn:disabled{background:var(--soft);color:var(--muted)}
 [data-theme="dark"] .qrbox{background:#fff}
-[data-theme="dark"] .dicon{background:#2a1c1a}
-[data-theme="dark"] .dwarn{background:#2a1b17;border-color:#4a2f28;color:#dcc6ba}
+[data-theme="dark"] .dicon{background:var(--soft)}
+[data-theme="dark"] .dwarn{background:var(--soft);border-color:var(--line);color:var(--body)}
 [data-theme="dark"] .ovl .box{background:var(--card)}
 
 /* ============ VERIFICADOR ============ */
-.chk-zipbox{margin-top:10px;padding:12px 14px;border-radius:12px;background:#fffaf6;border:1px solid var(--line)}
+.chk-zipbox{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 .chk-zipbox b{display:block;font-family:var(--h);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
 .chk-ziplist{display:flex;flex-wrap:wrap;gap:6px}
 .chk-zipbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:var(--h);font-size:11px;font-weight:700;padding:7px 12px;border-radius:9px;cursor:pointer;transition:.2s}
-.chk-zipbtn:hover,.chk-zipbtn.on{border-color:var(--acc);color:var(--acc);background:#fff1e8}
+.chk-zipbtn:hover,.chk-zipbtn.on{border-color:var(--acc);color:var(--acc);background:var(--soft)}
 .chk-res{display:none;margin-top:18px}
 .chk-res.on{display:block;animation:fade .35s var(--e)}
 .chk-hero{padding:22px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--mint);box-shadow:0 12px 28px -22px rgba(120,60,40,.75);margin-bottom:12px}
@@ -445,7 +463,7 @@ details.adv .inner{padding:0 18px 18px}
 .chk-pill.invalid,.chk-pill.revoked{background:#fde2de;color:#a8231c}
 .chk-pill.warn{background:#fef1d1;color:#8a5f0d}
 .chk-type{font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--soft);padding:5px 10px;border-radius:999px}
-.chk-hero h2{font-family:var(--d);font-weight:900;font-size:clamp(22px,4.5vw,30px);line-height:1.12;color:var(--ink);word-break:break-word}
+.chk-hero h2{font-family:var(--d);font-weight:800;font-size:clamp(22px,4.5vw,30px);line-height:1.12;color:var(--ink);word-break:break-word}
 .chk-sub{font-size:14.5px;color:var(--muted);margin-top:4px}
 .chk-sum{font-size:15px;color:var(--body);margin-top:10px}
 .chk-revbox{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff0ed;border:1px solid #f7c3ba;border-left:4px solid var(--acc);font-size:14px;color:#7a221b}
@@ -454,7 +472,7 @@ details.adv .inner{padding:0 18px 18px}
 .chk-meter{padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
 .chk-mhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
 .chk-mhead span{font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.chk-mhead b{font-family:var(--d);font-weight:900;font-size:24px;line-height:1;color:var(--ink)}
+.chk-mhead b{font-family:var(--d);font-weight:800;font-size:24px;line-height:1;color:var(--ink)}
 .chk-mhead b.ok{color:#177d57}.chk-mhead b.warn{color:#b0730e}.chk-mhead b.bad{color:var(--deep)}
 .chk-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-bottom:10px}
 .chk-fill{height:100%;border-radius:999px;background:var(--mint);transition:width .5s var(--e)}
@@ -463,7 +481,7 @@ details.adv .inner{padding:0 18px 18px}
 .chk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px}
 .chk-card h3{font-family:var(--h);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
 .chk-list{display:flex;flex-direction:column;gap:8px}
-.chk-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#fffaf6}
+.chk-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .chk-item.ok{border-color:#bfe8d4;background:#f3fbf7}
 .chk-item.bad{border-color:#f6c6bd;background:#fff4f1}
 .chk-item.warn{border-color:#f3dca6;background:#fffaf0}
@@ -476,7 +494,7 @@ details.adv .inner{padding:0 18px 18px}
 .chk-item .ct b{display:block;font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
 .chk-item .ct span{display:block;font-size:13.5px;color:var(--muted);margin-top:1px;word-break:break-word}
 .chk-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.chk-field{padding:10px 12px;border-radius:11px;background:#fffaf6;border:1px solid var(--line);min-width:0}
+.chk-field{padding:10px 12px;border-radius:11px;background:var(--card);border:1px solid var(--line);min-width:0}
 .chk-field label{display:block;font-family:var(--h);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .chk-field .v{font-size:13.5px;color:var(--ink);word-break:break-word}
 .chk-field .v.mono-v{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
@@ -484,13 +502,13 @@ details.adv .inner{padding:0 18px 18px}
 .chk-copy:hover{color:var(--acc)}
 .chk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chk-tag{font-family:ui-monospace,monospace;font-size:11px;padding:4px 9px;border-radius:8px;background:var(--soft);color:var(--deep);border:1px solid var(--line)}
-.chk-udids{max-height:190px;overflow:auto;margin-top:8px;padding:10px;border-radius:10px;background:#fffaf6;border:1px solid var(--line);font-family:ui-monospace,monospace;font-size:11.5px;color:var(--body);line-height:1.7}
+.chk-udids{max-height:190px;overflow:auto;margin-top:8px;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-family:ui-monospace,monospace;font-size:11.5px;color:var(--body);line-height:1.7}
 .chk-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 .chk-act2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chk-act2 .dbtn{margin-top:0}
 @media(max-width:520px){.chk-act2{grid-template-columns:1fr}}
-[data-theme="dark"] .chk-zipbox,[data-theme="dark"] .chk-field,[data-theme="dark"] .chk-item,[data-theme="dark"] .chk-udids{background:#1a1414}
-[data-theme="dark"] .chk-zipbtn:hover,[data-theme="dark"] .chk-zipbtn.on{background:#2a1b17}
+[data-theme="dark"] .chk-zipbox,[data-theme="dark"] .chk-field,[data-theme="dark"] .chk-item,[data-theme="dark"] .chk-udids{background:var(--bg)}
+[data-theme="dark"] .chk-zipbtn:hover,[data-theme="dark"] .chk-zipbtn.on{background:var(--soft)}
 [data-theme="dark"] .chk-hero.valid{background:linear-gradient(180deg,#13241c,var(--card) 55%)}
 [data-theme="dark"] .chk-hero.invalid,[data-theme="dark"] .chk-hero.revoked,[data-theme="dark"] .chk-hero.expired{background:linear-gradient(180deg,#2a1614,var(--card) 55%)}
 [data-theme="dark"] .chk-hero.warn{background:linear-gradient(180deg,#282114,var(--card) 55%)}
@@ -509,21 +527,20 @@ details.adv .inner{padding:0 18px 18px}
 </style>
 </head>
 <body>
-<div class="grain"></div>
+
 
 <div class="ticker"><div class="ticker-window"><div class="ticker-track"><span data-i18n="tick"></span></div></div></div>
 
 <nav class="nav">
-  <a class="brand" href="/" data-nav="home"><img class="sigil" src="/img/icon.png" alt="ZetaSign" width="28" height="28" fetchpriority="high" decoding="async"><b>ZetaSign</b></a>
-  <div class="links">
+ <div class="nav-inner">
+  <a class="brand" href="/" data-nav="home"><img class="sigil" src="/img/icon-small.png" alt="" width="35" height="38" fetchpriority="high" decoding="async"><b>ZetaSign</b></a>
+  <div class="links" id="siteLinks">
     <a href="/" data-nav="home" data-i18n="nav.home">Home</a>
     <a href="/esign" data-nav="esign">ESign</a>
     <a href="/ksign" data-nav="ksign">KSign</a>
     <a href="/sign" data-nav="sign" data-i18n="nav.sign">Sign</a>
     <a href="/check" data-nav="check" data-i18n="nav.check">Check</a>
-    <a href="/dns" data-nav="dns" data-i18n="nav.dns">DNS</a>
     <a href="/certs" data-nav="certs" data-i18n="nav.certs">Certificates</a>
-    <a href="/guia" data-nav="guia" data-i18n="nav.guide">Guide</a>
   </div>
   <div class="tools">
     <button class="tool" id="langBtn" aria-label="Switch to Spanish">ES</button>
@@ -531,79 +548,69 @@ details.adv .inner{padding:0 18px 18px}
       <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
     </button>
+    <button class="tool menu-toggle" id="menuBtn" type="button" aria-controls="siteLinks" aria-expanded="false"><span class="sr" data-i18n="nav.menu">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
   </div>
+ </div>
 </nav>
 
 <main>
   <div class="view" data-view="home">
     <header class="hero">
-      <svg class="sky" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-          <radialGradient id="sun"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffd67a"/><stop offset="1" stop-color="#ff9d5c" stop-opacity="0"/></radialGradient>
-          <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0573f"/><stop offset="1" stop-color="#f9835f"/></linearGradient>
-        </defs>
-        <circle cx="600" cy="150" r="190" fill="url(#sun)" opacity=".75"/>
-        <circle cx="600" cy="150" r="86" fill="#fff6d8" opacity=".9"/>
-        <g fill="#d98872" opacity=".55">
-          <path d="M540 420V250h120v170Z"/><path d="M600 96 660 250H540Z"/><path d="M590 60h20v40h-20Z"/>
-          <path d="M470 420V290h70v130Z"/><path d="M505 230 540 290H470Z"/>
-          <path d="M660 420V290h70v130Z"/><path d="M695 230 730 290H660Z"/>
-          <path d="M370 420V320h60v100Z"/><path d="M400 268 430 320H370Z"/>
-          <path d="M770 420V320h60v100Z"/><path d="M800 268 830 320H770Z"/>
-          <path d="M0 420V356h1200v64Z"/><path d="M250 420v-60h50v60ZM900 420v-60h50v60Z"/>
-        </g>
-        <g fill="#c46a52" opacity=".6"><path d="M120 120l6 10 6-10-6 4Z"/><path d="M1080 96l5 9 5-9-5 3Z"/><path d="M980 170l4 7 4-7-4 2Z"/></g>
-      </svg>
-      <svg class="drip drip-top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L0,50 C0,68 5,100 13,100 C21,100 24,68 24,50 L58,50 C58,60 64,112 74,112 C84,112 86,60 86,50 L120,50 C120,72 128,94 136,94 C144,94 146,72 146,50 L196,50 C196,58 202,120 212,120 C222,120 224,58 224,50 L268,50 C268,66 274,90 282,90 C290,90 292,66 292,50 L344,50 C344,60 350,108 360,108 C370,108 372,60 372,50 L418,50 C418,74 426,100 434,100 C442,100 444,74 444,50 L498,50 C498,58 504,118 514,118 C524,118 526,58 526,50 L572,50 C572,64 578,86 586,86 C594,86 596,64 596,50 L646,50 C646,72 654,112 662,112 C670,112 672,72 672,50 L722,50 C722,58 728,98 738,98 C748,98 750,58 750,50 L802,50 C802,68 808,92 816,92 C824,92 826,68 826,50 L878,50 C878,60 884,116 894,116 C904,116 906,60 906,50 L952,50 C952,76 960,102 968,102 C976,102 978,76 978,50 L1028,50 C1028,58 1034,120 1044,120 C1054,120 1056,58 1056,50 L1102,50 C1102,66 1108,88 1116,88 C1124,88 1126,66 1126,50 L1176,50 C1176,60 1182,110 1192,110 C1202,110 1204,60 1204,50 L1252,50 C1252,72 1260,96 1268,96 C1276,96 1278,72 1278,50 L1326,50 C1326,58 1332,124 1342,124 C1352,124 1354,58 1354,50 L1402,50 C1402,66 1408,90 1416,90 C1424,90 1426,66 1426,50 L1440,50 L1440,0 Z"/></svg>
-      <div class="drop a"></div><div class="drop b"></div><div class="drop c"></div>
-      <div class="eyebrow" data-i18n="hero.eyebrow">Blood seal · OTA</div>
-      <h1 class="big">ZetaSign</h1>
-      <p class="sub" data-i18n="hero.sub">Install <em>ESign</em> and <em>KSign</em> on your iPhone with company certificates. No PC, no cables, no 7-day signatures. <em>The pact is signed here.</em></p>
-      <div class="cta">
-        <a class="btn solid" href="/esign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16"/></svg><span>ESign</span></a>
-        <a class="btn" href="/ksign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16"/></svg><span>KSign</span></a>
-        <a class="btn" href="/dns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg><span data-i18n="hero.cta3">DNS Profile</span></a>
+      <div class="hero-layout">
+        <div class="art" aria-hidden="true">
+          <img src="/img/zeta-hero.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="hero-copy">
+          <div class="kicker"><span class="pulse"></span><span data-i18n="hero.tag">App signing for iOS</span><span class="compat">iOS 14+</span></div>
+          <h1>Zeta<span>Sign</span></h1>
+          <p data-i18n="hero.sub">Install ESign or KSign and sign apps directly on your iPhone. No computer needed.</p>
+          <div class="launch">
+            <a class="launch-primary" href="/esign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>ESign</a>
+            <a href="/ksign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>KSign</a>
+            <a id="dlProfile" href="/ZetaSign.mobileconfig" aria-describedby="profileInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5 5.4-5 13.6 0 19 5-5.4 5-13.6 0-19Z"/></svg><span data-i18n="hero.dns">DNS profile</span></a>
+          </div>
+          <div id="profileInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg><span data-i18n="hero.notice">The profile adds Cloudflare DNS and a Home Screen shortcut. Confirm in Settings.</span></div>
+        </div>
       </div>
-      <div class="chips"><span class="chip"><i class="dot"></i><span data-i18n="chip.servers">Servers up</span></span><span class="chip"><i class="dot"></i><span data-i18n="chip.certs">Certificates live</span></span><span class="chip"><i class="dot am"></i><span data-i18n="chip.ios">Requires iOS 14+</span></span></div>
-      <svg class="drip drip-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L0,50 C0,68 5,100 13,100 C21,100 24,68 24,50 L58,50 C58,60 64,112 74,112 C84,112 86,60 86,50 L120,50 C120,72 128,94 136,94 C144,94 146,72 146,50 L196,50 C196,58 202,120 212,120 C222,120 224,58 224,50 L268,50 C268,66 274,90 282,90 C290,90 292,66 292,50 L344,50 C344,60 350,108 360,108 C370,108 372,60 372,50 L418,50 C418,74 426,100 434,100 C442,100 444,74 444,50 L498,50 C498,58 504,118 514,118 C524,118 526,58 526,50 L572,50 C572,64 578,86 586,86 C594,86 596,64 596,50 L646,50 C646,72 654,112 662,112 C670,112 672,72 672,50 L722,50 C722,58 728,98 738,98 C748,98 750,58 750,50 L802,50 C802,68 808,92 816,92 C824,92 826,68 826,50 L878,50 C878,60 884,116 894,116 C904,116 906,60 906,50 L952,50 C952,76 960,102 968,102 C976,102 978,76 978,50 L1028,50 C1028,58 1034,120 1044,120 C1054,120 1056,58 1056,50 L1102,50 C1102,66 1108,88 1116,88 C1124,88 1126,66 1126,50 L1176,50 C1176,60 1182,110 1192,110 C1202,110 1204,60 1204,50 L1252,50 C1252,72 1260,96 1268,96 C1276,96 1278,72 1278,50 L1326,50 C1326,58 1332,124 1342,124 C1352,124 1354,58 1354,50 L1402,50 C1402,66 1408,90 1416,90 C1424,90 1426,66 1426,50 L1440,50 L1440,0 Z"/></svg>
     </header>
-
-    <div class="wrap">
-      <section class="blk">
-        <div class="head"><h2><small data-i18n="home.doorsSmall">Three doors</small><span data-i18n="home.doorsTitle">Choose your path</span></h2><p data-i18n="home.doorsDesc">Every ritual starts with the DNS profile. Then pick a signer.</p></div>
-        <div class="tiles">
-          <a class="tile" href="/esign"><img class="emb" src="/img/esign.png" alt="ESign logo" width="88" height="88" fetchpriority="high" decoding="async"><h3>ESign</h3><p data-i18n="tile.esignDesc">19 seals with direct install from the official server.</p><span class="go" data-i18n="tile.open">Open catalog</span></a>
-          <a class="tile" href="/ksign"><img class="emb" src="/img/ksign.png" alt="KSign logo" width="88" height="88" fetchpriority="high" decoding="async"><h3>KSign</h3><p data-i18n="tile.ksignDesc">19 seals, same direct flow with renewed profiles.</p><span class="go" data-i18n="tile.open">Open catalog</span></a>
-          <a class="tile dns-t" href="/dns"><img class="emb" src="/img/img.png" alt="DNS profile" width="88" height="88" decoding="async"><h3 data-i18n="tile.dnsTitle">DNS Profile</h3><p data-i18n="tile.dnsDesc">Configures DNS and puts ZetaSign on your home screen.</p><span class="go" data-i18n="tile.installNow">Install now</span></a>
-        </div>
-        <div class="note"><p data-i18n="home.note"><b>First things first:</b> open ZetaSign in <b>Safari</b> on the iPhone. Install links do not fire from Instagram, TikTok or Chrome.</p></div>
-      </section>
-
-      <section class="blk">
-        <div class="head"><h2><small data-i18n="ritual.small">The ritual</small><span data-i18n="ritual.title">How it installs</span></h2><p data-i18n="ritual.desc">Four steps, in order. Skipping one is the number one cause of failures.</p></div>
-        <div class="steps">
-          <div class="step"><h4 data-i18n="s1.t">Open in Safari</h4><p data-i18n="s1.d">This page must be seen in Safari on the iPhone.</p></div>
-          <div class="step"><h4 data-i18n="s2.t">Install the profile</h4><p data-i18n="s2.d">ZetaSign profile: DNS and home screen shortcut with icon.</p></div>
-          <div class="step"><h4 data-i18n="s3.t">Pick a seal</h4><p data-i18n="s3.d">Tap "Install" on any certificate in the catalog.</p></div>
-          <div class="step"><h4 data-i18n="s4.t">Trust the profile</h4><p data-i18n="s4.d">Settings → General → VPN &amp; Device Management → Trust.</p></div>
-        </div>
-        <div class="cta" style="margin-top:24px"><a class="btn" href="/guia"><span data-i18n="ritual.guide">Full guide</span></a></div>
-      </section>
-    </div>
+    <section class="toolbox" aria-labelledby="toolsTitle">
+      <h2 id="toolsTitle" data-i18n="home.tools">Tools</h2>
+      <div class="tool-grid">
+        <a class="shortcut to-sign" href="/sign">
+          <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 3.2-11L15 6l3 3-4 8.8L3 21Zm0 0 6-6"/><circle cx="10.5" cy="13.5" r="2"/><path d="m13 4 2-2 7 7-2 2Z"/></svg></span>
+          <span class="tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          <h3 data-i18n="home.sign">Sign an IPA</h3>
+          <p data-i18n="home.signDesc">Sign an app with your own certificate and provisioning profile.</p>
+        </a>
+        <a class="shortcut to-check" href="/check">
+          <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 2.2 6.1 3.1 9 3.5V11c0 5-4.5 9.1-9 11-4.5-1.9-9-6-9-11V5.5C5.9 5.1 9 4.2 12 2Z"/><path d="m8 12 2.7 2.7L16 9.4"/></svg></span>
+          <span class="tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          <h3 data-i18n="home.check">Check a certificate</h3>
+          <p data-i18n="home.checkDesc">Check expiration, revocation and profile compatibility.</p>
+        </a>
+        <a class="shortcut to-certs" href="/certs">
+          <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6M6 9h6M6 12h3"/><circle cx="16" cy="14" r="4"/><path d="m13.5 17.3-.6 4.7 3.1-1.7 3.1 1.7-.6-4.7"/></svg></span>
+          <span class="tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          <h3 data-i18n="home.certs">Certificates</h3>
+          <p data-i18n="home.certsDesc">Download certificate packages for ESign and KSign.</p>
+        </a>
+      </div>
+    </section>
   </div>
 
   <div class="view" data-view="esign">
     <header class="phead">
-      <img class="emb" src="/img/esign.png" alt="ESign logo" width="104" height="104" fetchpriority="high" decoding="async">
+      <img class="emb" src="/img/esign-small.png" alt="ESign logo" width="104" height="104" fetchpriority="high" decoding="async">
       <div class="k"><span class="eyebrow" data-i18n="signer.eyebrow">Signer · OTA</span><h1>ESign</h1>
-      <p data-i18n="esign.desc">19 company certificates served straight from the official server. If a seal fails or gets revoked, go down the list and try the next one.</p>
+      <p data-i18n="esign.desc">Choose a company certificate to install ESign from Safari on your iPhone.</p>
       <div class="cta">
         <a class="btn" href="https://github.com/khoindvn/khoindvn.github.io/releases/download/ipa/ESign.ipa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg><span data-i18n="signer.dl">Download .ipa directly</span></a>
       </div></div>
     </header>
     <div class="warn"><div class="warn-box" id="warnBox"><p id="warnTxt" data-i18n="warn">You are outside Safari on iPhone. OTA links <b>only launch from Safari</b>.</p><button class="warn-x" id="warnX" aria-label="Close">&times;</button></div></div>
     <div class="wrap">
-      <div class="bar"><div class="cnt"><b id="nE">0</b> <span data-i18n="bar.seals">seals</span> · <a href="/dns" data-i18n="bar.first">install the profile first</a></div>
+      <div class="bar"><div class="cnt"><b id="nE">0</b> <span data-i18n="bar.seals">certificates</span> · <a href="/" data-i18n="bar.first">DNS profile on Home</a></div>
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="qE" type="search" data-i18n-ph="search.ph" placeholder="Search company…" aria-label="Search"></div></div>
       <div class="grid" id="gridE"></div>
     </div>
@@ -611,16 +618,16 @@ details.adv .inner{padding:0 18px 18px}
 
   <div class="view" data-view="ksign">
     <header class="phead">
-      <img class="emb" src="/img/ksign.png" alt="KSign logo" width="104" height="104" fetchpriority="high" decoding="async">
+      <img class="emb" src="/img/ksign-small.png" alt="KSign logo" width="104" height="104" fetchpriority="high" decoding="async">
       <div class="k"><span class="eyebrow" data-i18n="signer.eyebrow">Signer · OTA</span><h1>KSign</h1>
-      <p data-i18n="ksign.desc">19 company certificates served straight from the official server. Stable alternative: if a seal gets revoked, switch to the next.</p>
+      <p data-i18n="ksign.desc">Choose a company certificate to install KSign from Safari on your iPhone.</p>
       <div class="cta">
         <a class="btn" href="https://github.com/khoindvn/khoindvn.github.io/releases/download/ipa/KSign.ipa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg><span data-i18n="signer.dl">Download .ipa directly</span></a>
       </div></div>
     </header>
     <div class="warn"><div class="warn-box" id="warnBoxK"><p id="warnTxtK" data-i18n="warn">You are outside Safari on iPhone. OTA links <b>only launch from Safari</b>.</p><button class="warn-x" id="warnXK" aria-label="Close">&times;</button></div></div>
     <div class="wrap">
-      <div class="bar"><div class="cnt"><b id="nK">0</b> <span data-i18n="bar.seals">seals</span> · <a href="/dns" data-i18n="bar.first">install the profile first</a></div>
+      <div class="bar"><div class="cnt"><b id="nK">0</b> <span data-i18n="bar.seals">certificates</span> · <a href="/" data-i18n="bar.first">DNS profile on Home</a></div>
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="qK" type="search" data-i18n-ph="search.ph" placeholder="Search company…" aria-label="Search"></div></div>
       <div class="grid" id="gridK"></div>
     </div>
@@ -629,7 +636,7 @@ details.adv .inner{padding:0 18px 18px}
   <div class="view" data-view="sign">
     <header class="phead" style="display:block">
       <span class="eyebrow" data-i18n="sign.eyebrow">Local signing · WASM</span><h1 data-i18n="sign.title">Sign</h1>
-      <p data-i18n="sign.desc">Sign an .ipa with your own .p12 certificate and .mobileprovision profile. The signing runs in this browser; nothing of yours is uploaded.</p>
+      <p data-i18n="sign.desc">The browser signs your IPA with your .p12 and .mobileprovision files. It then uploads the signed app to create an installation link.</p>
     </header>
     <div class="wrap" style="max-width:820px">
 
@@ -727,7 +734,7 @@ details.adv .inner{padding:0 18px 18px}
       <div class="detail" id="detailBox"></div>
 
       <div class="head" style="margin-top:36px"><h2><small data-i18n="sign.aboutT">Where it runs</small><span data-i18n="sign.aboutH">On your device, not on a server</span></h2></div>
-      <p style="color:var(--muted);font-size:15.5px" data-i18n="sign.aboutP">The engine is zsign compiled to WebAssembly and it runs inside this page. The .p12 and the profile never leave the phone. The only thing that is uploaded is the .ipa once signed, because the iOS installer needs an https address to fetch it: it goes to a temporary host and expires in 72 hours.</p>
+      <p style="color:var(--muted);font-size:15.5px" data-i18n="sign.aboutP">The signing engine runs in your browser. The signed IPA includes the provisioning profile. ZetaSign uploads the signed IPA and, if available, its icon to a hosting provider. Anyone with the link can download it. Availability depends on the provider.</p>
     </div>
   </div>
 
@@ -790,40 +797,13 @@ details.adv .inner{padding:0 18px 18px}
     </div>
   </div>
 
-  <div class="view" data-view="dns">
-    <header class="phead" style="display:block">
-      <span class="eyebrow" data-i18n="dns.eyebrow">Step zero · required</span><h1 data-i18n="dns.title">DNS Profile</h1>
-      <p data-i18n="dns.desc">The ZetaSign profile configures the device DNS and also puts ZetaSign on your home screen with its icon, like an app. It is installed once.</p>
-    </header>
-    <div class="wrap" style="max-width:820px">
-      <div class="panel">
-        <h3 data-i18n="panel.t">Install ZetaSign profile</h3>
-        <p data-i18n="panel.d">A <code>.mobileconfig</code> file signed with the ZetaSign name is generated. It holds the DNS setting and the shortcut with icon. After downloading, iOS will ask for confirmation in Settings.</p>
-        <div class="acts">
-          <button class="btn solid" id="dlProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16"/></svg><span data-i18n="panel.btn">Download profile</span></button>
-        </div>
-      </div>
-      <div class="head" style="margin-top:40px"><h2><small data-i18n="dns.small">Installation</small><span data-i18n="dns.h">What to do after downloading</span></h2></div>
-      <div class="steps col">
-        <div class="step"><h4 data-i18n="d1.t">Open it in Safari</h4><p data-i18n="d1.d">The button must be pressed from <b>Safari</b> on the iPhone. The notice "This website is trying to download a configuration profile" will appear.</p></div>
-        <div class="step"><h4 data-i18n="d2.t">Allow the download</h4><p data-i18n="d2.d">Tap <code>Allow</code>. The profile is downloaded, not installed yet.</p></div>
-        <div class="step"><h4 data-i18n="d3.t">Go to Settings</h4><p data-i18n="d3.d"><code>Settings → General → VPN &amp; Device Management</code>. You will see "ZetaSign DNS" under "Downloaded Profile".</p></div>
-        <div class="step"><h4 data-i18n="d4.t">Install it</h4><p data-i18n="d4.d">Tap the profile → <code>Install</code> → passcode → <code>Install</code> → <code>Install</code> again.</p></div>
-        <div class="step"><h4 data-i18n="d5.t">Enable DNS</h4><p data-i18n="d5.d">On the same screen open <code>DNS</code> and check the profile is active. If it does not show, restart the iPhone.</p></div>
-        <div class="step"><h4 data-i18n="d6.t">Check the icon</h4><p data-i18n="d6.d">Installing the profile puts ZetaSign on your home screen with its emblem. Open it from there to browse full screen.</p></div>
-      </div>
-      <div class="note amber"><p data-i18n="dns.warn"><b>Important:</b> if you remove the profile, signed apps stop connecting until you reinstall it. It does not need repeating between installs: it stays put.</p></div>
-      <div class="note"><p data-i18n="dns.tech"><b>Technical note:</b> the profile resolves over encrypted DNS (DoH) via <code>1.1.1.1</code>, which is what keeps company certificates alive when Apple blocks them on regular DNS. The shortcut is generated with this website address, so if you change domain, download it again.</p></div>
-    </div>
-  </div>
-
   <div class="view" data-view="certs">
     <header class="phead" style="display:block">
       <span class="eyebrow" data-i18n="certs.eyebrow">Manual signing</span><h1 data-i18n="certs.title">Certificates .zip</h1>
       <p data-i18n="certs.desc">Packages with <code>.p12</code> and <code>.mobileprovision</code> to import inside ESign or KSign. Tap the password to copy it.</p>
     </header>
     <div class="wrap" style="max-width:900px">
-      <div class="note"><p data-i18n="certs.note"><b>Careful:</b> a package is for signing apps, not for installing the signer. For the signer use the <a href="/esign">ESign</a> or <a href="/ksign">KSign</a> catalogs. The <a href="/dns">DNS</a> profile is still required.</p></div>
+      <div class="note"><p data-i18n="certs.note">Use these packages to sign apps. For the installers, open <a href="/esign">ESign</a> or <a href="/ksign">KSign</a>.</p></div>
       <div class="head" style="margin-top:36px"><h2><small data-i18n="certs.small">Packages</small><span data-i18n="certs.h">Downloads</span></h2></div>
       <div class="rows" id="rows"></div>
       <div class="head" style="margin-top:36px"><h2><small data-i18n="certs.useSmall">Usage</small><span data-i18n="certs.useH">How to import a package</span></h2></div>
@@ -837,47 +817,11 @@ details.adv .inner{padding:0 18px 18px}
     </div>
   </div>
 
-  <div class="view" data-view="guia">
-    <header class="phead" style="display:block">
-      <span class="eyebrow" data-i18n="guide.eyebrow">The full ritual</span><h1 data-i18n="guide.title">Guide</h1>
-      <p data-i18n="guide.desc">In order, no skipping. If something fails, check the questions at the end first.</p>
-    </header>
-    <div class="wrap" style="max-width:820px">
-      <div class="head"><h2><small data-i18n="guide.beforeSmall">Before you start</small><span data-i18n="guide.beforeH">Installation</span></h2></div>
-      <div class="steps col">
-        <div class="step"><h4 data-i18n="g1.t">Open in Safari</h4><p data-i18n="g1.d">Everything is done in <b>Safari</b> on the iPhone. OTA links do not fire from Instagram, TikTok, Facebook or Chrome.</p></div>
-        <div class="step"><h4 data-i18n="g2.t">Install the ZetaSign profile</h4><p data-i18n="g2.d">Go to <a href="/dns">DNS</a> and follow the steps. It is required and done only once.</p></div>
-        <div class="step"><h4 data-i18n="g3.t">Pick a seal</h4><p data-i18n="g3.d">Open <a href="/esign">ESign</a> or <a href="/ksign">KSign</a> and tap "Install".</p></div>
-        <div class="step"><h4 data-i18n="g4.t">Confirm the dialog</h4><p data-i18n="g4.d">iOS will show "Install?". Tap <code>Install</code> and wait for the icon to appear on the home screen.</p></div>
-        <div class="step"><h4 data-i18n="g5.t">Trust the profile</h4><p data-i18n="g5.d"><code>Settings → General → VPN &amp; Device Management</code> → tap the company → <code>Trust</code>.</p></div>
-        <div class="step"><h4 data-i18n="g6.t">Open the app</h4><p data-i18n="g6.d">With DNS active and the profile trusted, the app opens normally. You can now sign your IPAs.</p></div>
-      </div>
-      <div class="note"><p data-i18n="guide.note"><b>If the icon stays grey or says "Waiting":</b> cancel, delete the icon, check the DNS is active and try another seal.</p></div>
-
-      <div class="head" style="margin-top:40px"><h2><small data-i18n="guide.signSmall">App signing</small><span data-i18n="guide.signH">Using the signer</span></h2></div>
-      <div class="steps col">
-        <div class="step"><h4 data-i18n="gs1.t">Load the certificate</h4><p data-i18n="gs1.d">Download a package from <a href="/certs">Certificates</a> and unzip it in Files.</p></div>
-        <div class="step"><h4 data-i18n="gs2.t">Import it into the app</h4><p data-i18n="gs2.d">In the certificates section import the <code>.p12</code> and <code>.mobileprovision</code> with its password.</p></div>
-        <div class="step"><h4 data-i18n="gs3.t">Sign the IPA</h4><p data-i18n="gs3.d">Add the IPA, choose the certificate and sign. When done, install the result.</p></div>
-        <div class="step"><h4 data-i18n="gs4.t">Or use the web signer</h4><p data-i18n="gs4.d">The <a href="/sign">Sign</a> section signs the .ipa right here and gives you an install button, without opening ESign or KSign.</p></div>
-      </div>
-
-      <div class="head" style="margin-top:40px"><h2><small data-i18n="guide.faqSmall">Asking the seal</small><span data-i18n="guide.faqH">Frequent questions</span></h2></div>
-      <div class="faq">
-        <details><summary data-i18n="f1.q">Nothing happens when I tap "Install"</summary><p data-i18n="f1.a">It is almost always one of two: you are not in Safari, or the DNS profile is missing. Open the page in Safari and try again.</p></details>
-        <details><summary data-i18n="f2.q">"Cannot connect to server"</summary><p data-i18n="f2.a">The DNS is missing or the OTA server is saturated. Install the profile, restart and try another certificate.</p></details>
-        <details><summary data-i18n="f3.q">"Cannot verify the app" when opening it</summary><p data-i18n="f3.a">You skipped trusting it: <code>Settings → General → VPN &amp; Device Management → Trust</code>.</p></details>
-        <details><summary data-i18n="f4.q">Is the certificate permanent?</summary><p data-i18n="f4.a">No. Company accounts get revoked without warning when Apple closes them. When that happens, change seal and sign again.</p></details>
-        <details><summary data-i18n="f5.q">What is the profile actually for?</summary><p data-i18n="f5.a">Two things: enabling the encrypted DNS that lets signed apps connect, and putting ZetaSign on your home screen with its icon, like a normal app.</p></details>
-        <details><summary data-i18n="f6.q">Does it work on iPad?</summary><p data-i18n="f6.a">Yes, with iPadOS 14 or later and always from Safari.</p></details>
-      </div>
-    </div>
-  </div>
 </main>
 
 <footer>
   <div class="fb">ZetaSign</div>
-  <div class="fl"><a href="/" data-i18n="nav.home">Home</a><a href="/esign">ESign</a><a href="/ksign">KSign</a><a href="/sign" data-i18n="nav.sign">Sign</a><a href="/check" data-i18n="nav.check">Check</a><a href="/dns" data-i18n="nav.dns">DNS</a><a href="/certs" data-i18n="nav.certs">Certificates</a><a href="/guia" data-i18n="nav.guide">Guide</a></div>
+  <div class="fl"><a href="/" data-i18n="nav.home">Home</a><a href="/esign">ESign</a><a href="/ksign">KSign</a><a href="/sign" data-i18n="nav.sign">Sign</a><a href="/check" data-i18n="nav.check">Check</a><a href="/certs" data-i18n="nav.certs">Certificates</a></div>
   <p class="disc" data-i18n="footer.disc">&copy; 2026 <b>ZetaSign</b> · All rights reserved. Third-party trademarks, apps and certificates belong to their respective owners.</p>
 </footer>
 
@@ -905,29 +849,31 @@ details.adv .inner{padding:0 18px 18px}
 /* ================= IDIOMA ================= */
 const I18N = {
 en:{
- tick:'<b>ZetaSign</b> &nbsp;·&nbsp; Company certificates live &nbsp;·&nbsp; Direct OTA install &nbsp;·&nbsp; Own DNS profile &nbsp;·&nbsp; ESign &amp; KSign &nbsp;·&nbsp; No PC &nbsp;·&nbsp; <b>The seal is open</b> &nbsp;·&nbsp; Company certificates live &nbsp;·&nbsp; Direct OTA install &nbsp;·&nbsp;',
- 'nav.home':'Home','nav.dns':'DNS','nav.certs':'Certificates','nav.guide':'Guide','nav.sign':'Sign','nav.check':'Check',
- 'hero.eyebrow':'Blood seal · OTA',
- 'hero.sub':'Install <em>ESign</em> and <em>KSign</em> on your iPhone with company certificates. No PC, no cables, no 7-day signatures. <em>The pact is signed here.</em>',
- 'hero.cta3':'DNS Profile',
- 'chip.servers':'Servers up','chip.certs':'Certificates live','chip.ios':'Requires iOS 14+',
- 'home.doorsSmall':'Three doors','home.doorsTitle':'Choose your path','home.doorsDesc':'Every ritual starts with the DNS profile. Then pick a signer.',
- 'tile.esignDesc':'19 seals with direct install from the official server.','tile.ksignDesc':'19 seals, same direct flow with renewed profiles.',
- 'tile.dnsTitle':'DNS Profile','tile.dnsDesc':'Configures DNS and puts ZetaSign on your home screen.','tile.open':'Open catalog','tile.installNow':'Install now',
- 'home.note':'<b>First things first:</b> open ZetaSign in <b>Safari</b> on the iPhone. Install links do not fire from Instagram, TikTok or Chrome.',
- 'ritual.small':'The ritual','ritual.title':'How it installs','ritual.desc':'Four steps, in order. Skipping one is the number one cause of failures.','ritual.guide':'Full guide',
- 's1.t':'Open in Safari','s1.d':'This page must be seen in Safari on the iPhone.',
- 's2.t':'Install the profile','s2.d':'ZetaSign profile: DNS and home screen shortcut with icon.',
- 's3.t':'Pick a seal','s3.d':'Tap "Install" on any certificate in the catalog.',
- 's4.t':'Trust the profile','s4.d':'Settings → General → VPN &amp; Device Management → Trust.',
+ tick:'ZetaSign<i aria-hidden="true"></i>iOS 14+<i aria-hidden="true"></i>Direct OTA install<i aria-hidden="true"></i>ESign &amp; KSign<i aria-hidden="true"></i>IPA signing<i aria-hidden="true"></i>Certificate checker<i aria-hidden="true"></i>No computer needed<i aria-hidden="true"></i>',
+ 'nav.home':'Home','nav.certs':'Certificates','nav.sign':'Sign','nav.check':'Check',
+ 'hero.tag':'App signing for iOS',
+ 'hero.sub':'Install ESign or KSign and sign apps directly on your iPhone. No computer needed.',
+ 'hero.dns':'DNS profile',
+ 'hero.notice':'The profile adds Cloudflare DNS and a Home Screen shortcut. Confirm in Settings.',
+ 'home.tools':'Tools',
+ 'home.sign':'Sign an IPA',
+ 'home.signDesc':'Sign an app with your own certificate and provisioning profile.',
+ 'home.check':'Check a certificate',
+ 'home.checkDesc':'Check expiration, revocation and profile compatibility.',
+ 'home.certs':'Certificates',
+ 'home.certsDesc':'Download certificate packages for ESign and KSign.',
+ 'nav.menu':'Menu',
+ 'bar.first':'DNS profile on Home',
+ 'bar.seals':'certificates',
+ 'certs.note':'Use these packages to sign apps. For the installers, open <a href="/esign">ESign</a> or <a href="/ksign">KSign</a>.',
+ 'esign.desc':'Choose a company certificate to install ESign from Safari on your iPhone.',
+ 'ksign.desc':'Choose a company certificate to install KSign from Safari on your iPhone.',
  'signer.eyebrow':'Signer · OTA','signer.dl':'Download .ipa directly',
- 'esign.desc':'19 company certificates served straight from the official server. If a seal fails or gets revoked, go down the list and try the next one.',
- 'ksign.desc':'19 company certificates served straight from the official server. Stable alternative: if a seal gets revoked, switch to the next.',
  'warn':'You are outside Safari on iPhone. OTA links <b>only launch from Safari</b>.',
  'warn.standalone':'You are inside the home screen icon (app mode). OTA links <b>only launch from Safari</b>: open this page in Safari.',
- 'bar.seals':'seals','bar.first':'install the profile first','search.ph':'Search company…','badge.new':'NEW','card.install':'Install',
+ 'search.ph':'Search company…','badge.new':'NEW','card.install':'Install',
  'sign.eyebrow':'Local signing · WASM','sign.title':'Sign',
- 'sign.desc':'Sign an .ipa with your own .p12 certificate and .mobileprovision profile. The signing runs in this browser; nothing of yours is uploaded.',
+ 'sign.desc':'The browser signs your IPA with your .p12 and .mobileprovision files. It then uploads the signed app to create an installation link.',
  'sign.s1':'Select IPA','sign.s2':'Signing assets','sign.s3':'Advanced options',
  'sign.req':'Required','sign.opt':'Optional','sign.file':'File','sign.url':'URL','sign.fetch':'Fetch',
  'sign.drop':'Drop the .ipa here','sign.or':'or tap to browse','sign.multi':'.ipa / .tipa · multiple files supported',
@@ -950,29 +896,14 @@ en:{
  'sign.profExpired':'The provisioning profile is expired. iOS will reject the install.',
  'sign.profNoAppId':'The IPA bundle ID is preserved. This profile has no application-identifier, so compatibility could not be checked.',
  'sign.aboutT':'Where it runs','sign.aboutH':'On your device, not on a server',
- 'sign.aboutP':'The engine is zsign compiled to WebAssembly and it runs inside this page. The .p12 and the profile never leave the phone. The only thing that is uploaded is the .ipa once signed, because the iOS installer needs an https address to fetch it: it goes to a temporary host and expires in 72 hours.',
+ 'sign.aboutP':'The signing engine runs in your browser. The signed IPA includes the provisioning profile. ZetaSign uploads the signed IPA and, if available, its icon to a hosting provider. Anyone with the link can download it. Availability depends on the provider.',
  'sign.close':'Close',
  'sign.errIpa':'That file is not an .ipa.','sign.errProv':'That file is not a .mobileprovision.','sign.errP12':'That file is not a .p12.','sign.errBundleId':'Could not read the IPA bundle ID. Enter it in Advanced options and try again.',
  'sign.needAll':'Select an IPA, the mobileprovision and the p12 first.',
  'sign.fetched':'Fetched','sign.errFetch':'Could not fetch that URL (CORS or 404).',
- 'sign.remove':'Remove',
- 'dns.eyebrow':'Step zero · required','dns.title':'DNS Profile',
- 'dns.desc':'The ZetaSign profile configures the device DNS and also puts ZetaSign on your home screen with its icon, like an app. It is installed once.',
- 'panel.t':'Install ZetaSign profile',
- 'panel.d':'A <code>.mobileconfig</code> file signed with the ZetaSign name is generated. It holds the DNS setting and the shortcut with icon. After downloading, iOS will ask for confirmation in Settings.',
- 'panel.btn':'Download profile',
- 'dns.small':'Installation','dns.h':'What to do after downloading',
- 'd1.t':'Open it in Safari','d1.d':'The button must be pressed from <b>Safari</b> on the iPhone. The notice "This website is trying to download a configuration profile" will appear.',
- 'd2.t':'Allow the download','d2.d':'Tap <code>Allow</code>. The profile is downloaded, not installed yet.',
- 'd3.t':'Go to Settings','d3.d':'<code>Settings → General → VPN &amp; Device Management</code>. You will see "ZetaSign DNS" under "Downloaded Profile".',
- 'd4.t':'Install it','d4.d':'Tap the profile → <code>Install</code> → passcode → <code>Install</code> → <code>Install</code> again.',
- 'd5.t':'Enable DNS','d5.d':'On the same screen open <code>DNS</code> and check the profile is active. If it does not show, restart the iPhone.',
- 'd6.t':'Check the icon','d6.d':'Installing the profile puts ZetaSign on your home screen with its emblem. Open it from there to browse full screen.',
- 'dns.warn':'<b>Important:</b> if you remove the profile, signed apps stop connecting until you reinstall it. It does not need repeating between installs: it stays put.',
- 'dns.tech':'<b>Technical note:</b> the profile resolves over encrypted DNS (DoH) via <code>1.1.1.1</code>, which is what keeps company certificates alive when Apple blocks them on regular DNS. The shortcut is generated with this website address, so if you change domain, download it again.',
+ 'sign.addMore':'+ Add more IPAs','sign.remove':'Remove',
  'certs.eyebrow':'Manual signing','certs.title':'Certificates .zip',
  'certs.desc':'Packages with <code>.p12</code> and <code>.mobileprovision</code> to import inside ESign or KSign. Tap the password to copy it.',
- 'certs.note':'<b>Careful:</b> a package is for signing apps, not for installing the signer. For the signer use the <a href="/esign">ESign</a> or <a href="/ksign">KSign</a> catalogs. The <a href="/dns">DNS</a> profile is still required.',
  'certs.small':'Packages','certs.h':'Downloads','certs.useSmall':'Usage','certs.useH':'How to import a package',
  'c1.t':'Download and unzip','c1.d':'Grab the <code>.zip</code> and open it in the Files app. Unzip it with the Files app itself.',
  'c2.t':'Open the signer','c2.d':'In ESign or KSign go to the certificates or "Sign" section.',
@@ -980,32 +911,11 @@ en:{
  'c4.t':'Enter the password','c4.d':'The one in the list above. If the package has none, leave it empty.',
  'c5.t':'Sign your IPA','c5.d':'Import the IPA and sign it with the certificate already loaded.',
  'note.all':'All certificates','note.nopw':'No password','note.ind':'Individual','note.indNew':'Individual · new','note.noPwSpan':'no password',
- 'guide.eyebrow':'The full ritual','guide.title':'Guide','guide.desc':'In order, no skipping. If something fails, check the questions at the end first.',
- 'guide.beforeSmall':'Before you start','guide.beforeH':'Installation',
- 'g1.t':'Open in Safari','g1.d':'Everything is done in <b>Safari</b> on the iPhone. OTA links do not fire from Instagram, TikTok, Facebook or Chrome.',
- 'g2.t':'Install the ZetaSign profile','g2.d':'Go to <a href="/dns">DNS</a> and follow the steps. It is required and done only once.',
- 'g3.t':'Pick a seal','g3.d':'Open <a href="/esign">ESign</a> or <a href="/ksign">KSign</a> and tap "Install".',
- 'g4.t':'Confirm the dialog','g4.d':'iOS will show "Install?". Tap <code>Install</code> and wait for the icon to appear on the home screen.',
- 'g5.t':'Trust the profile','g5.d':'<code>Settings → General → VPN &amp; Device Management</code> → tap the company → <code>Trust</code>.',
- 'g6.t':'Open the app','g6.d':'With DNS active and the profile trusted, the app opens normally. You can now sign your IPAs.',
- 'guide.note':'<b>If the icon stays grey or says "Waiting":</b> cancel, delete the icon, check the DNS is active and try another seal.',
- 'guide.signSmall':'App signing','guide.signH':'Using the signer',
- 'gs1.t':'Load the certificate','gs1.d':'Download a package from <a href="/certs">Certificates</a> and unzip it in Files.',
- 'gs2.t':'Import it into the app','gs2.d':'In the certificates section import the <code>.p12</code> and <code>.mobileprovision</code> with its password.',
- 'gs3.t':'Sign the IPA','gs3.d':'Add the IPA, choose the certificate and sign. When done, install the result.',
- 'gs4.t':'Or use the web signer','gs4.d':'The <a href="/sign">Sign</a> section signs the .ipa right here and gives you an install button, without opening ESign or KSign.',
- 'guide.faqSmall':'Asking the seal','guide.faqH':'Frequent questions',
- 'f1.q':'Nothing happens when I tap "Install"','f1.a':'It is almost always one of two: you are not in Safari, or the DNS profile is missing. Open the page in Safari and try again.',
- 'f2.q':'"Cannot connect to server"','f2.a':'The DNS is missing or the OTA server is saturated. Install the profile, restart and try another certificate.',
- 'f3.q':'"Cannot verify the app" when opening it','f3.a':'You skipped trusting it: <code>Settings → General → VPN &amp; Device Management → Trust</code>.',
- 'f4.q':'Is the certificate permanent?','f4.a':'No. Company accounts get revoked without warning when Apple closes them. When that happens, change seal and sign again.',
- 'f5.q':'What is the profile actually for?','f5.a':'Two things: enabling the encrypted DNS that lets signed apps connect, and putting ZetaSign on your home screen with its icon, like a normal app.',
- 'f6.q':'Does it work on iPad?','f6.a':'Yes, with iPadOS 14 or later and always from Safari.',
  'footer.disc':'&copy; 2026 <b>ZetaSign</b> · All rights reserved. Third-party trademarks, apps and certificates belong to their respective owners.',
  'modal.t':'Manual install','modal.p':'The install did not launch from this browser. Do it like this:',
  'modal.1':'Open this page in <b>Safari</b> on the iPhone.','modal.2':'Press and hold the link below and choose "Copy".',
  'modal.3':'Paste it in the address bar and tap "Go".','modal.4':'Confirm the install.','modal.open':'Open anyway',
- 'toast.copy':'Copied','toast.pw':'Password copied','toast.profile':'Profile generated',
+ 'toast.copy':'Copied','toast.pw':'Password copied',
  'lang.btn':'ES','lang.aria':'Switch to Spanish','theme.aria':'Toggle dark mode',
  'chk.eyebrow':'Certificate inspector · OCSP','chk.title':'Check Cert',
  'chk.desc':'Inspect your .p12 certificate and .mobileprovision profile locally. Verify password, private key, days remaining, compatibility, and live Apple OCSP revocation status.',
@@ -1064,32 +974,34 @@ en:{
  'chk.tEnt':'Enterprise / In-House','chk.tAdhoc':'Ad Hoc','chk.tDev':'Development','chk.tAppstore':'App Store',
  'chk.cIosDist':'iOS Distribution','chk.cIosDev':'iOS Development','chk.cAppleDist':'Apple Distribution','chk.cMacDist':'Mac / Developer ID','chk.cOther':'Code Signing',
  'chk.showUdids':'View {n} registered UDIDs',
- 't.home':'ZetaSign','t.esign':'ESign — ZetaSign','t.ksign':'KSign — ZetaSign','t.sign':'Sign — ZetaSign','t.check':'Cert Checker — ZetaSign','t.dns':'DNS Profile — ZetaSign','t.certs':'Certificates .zip — ZetaSign','t.guia':'Guide — ZetaSign'
+ 't.home':'ZetaSign','t.esign':'ESign — ZetaSign','t.ksign':'KSign — ZetaSign','t.sign':'Sign — ZetaSign','t.check':'Cert Checker — ZetaSign','t.certs':'Certificates .zip — ZetaSign'
 },
 es:{
- tick:'<b>ZetaSign</b> &nbsp;·&nbsp; Certificados de empresa vigentes &nbsp;·&nbsp; Instalación OTA directa &nbsp;·&nbsp; Perfil DNS propio &nbsp;·&nbsp; ESign &amp; KSign &nbsp;·&nbsp; Sin PC &nbsp;·&nbsp; <b>El sello está abierto</b> &nbsp;·&nbsp; Certificados de empresa vigentes &nbsp;·&nbsp; Instalación OTA directa &nbsp;·&nbsp;',
- 'nav.home':'Inicio','nav.dns':'DNS','nav.certs':'Certificados','nav.guide':'Guía','nav.sign':'Firmar','nav.check':'Verificar',
- 'hero.eyebrow':'Sello de sangre · OTA',
- 'hero.sub':'Instala <em>ESign</em> y <em>KSign</em> en tu iPhone con certificados de empresa. Sin PC, sin cables, sin firmas de siete días. <em>El pacto se firma aquí.</em>',
- 'hero.cta3':'Perfil DNS',
- 'chip.servers':'Servidores activos','chip.certs':'Certificados vigentes','chip.ios':'Requiere iOS 14+',
- 'home.doorsSmall':'Tres puertas','home.doorsTitle':'Elige tu camino','home.doorsDesc':'Todo el ritual empieza por el perfil DNS. Después, escoge el firmador.',
- 'tile.esignDesc':'19 sellos con instalación directa desde el servidor oficial.','tile.ksignDesc':'19 sellos con el mismo flujo directo y perfiles renovados.',
- 'tile.dnsTitle':'Perfil DNS','tile.dnsDesc':'Configura el DNS y te deja ZetaSign en la pantalla de inicio.','tile.open':'Abrir catálogo','tile.installNow':'Instalar ahora',
- 'home.note':'<b>Antes de nada:</b> abre ZetaSign en <b>Safari</b> desde el iPhone. Desde Instagram, TikTok o Chrome los enlaces de instalación no se disparan.',
- 'ritual.small':'El ritual','ritual.title':'Cómo se instala','ritual.desc':'Cuatro pasos, en orden. Saltarse uno es la causa número uno de fallos.','ritual.guide':'Guía completa',
- 's1.t':'Abre en Safari','s1.d':'Esta página debe verse en Safari del iPhone.',
- 's2.t':'Instala el perfil','s2.d':'Perfil ZetaSign: DNS y acceso directo con icono.',
- 's3.t':'Elige un sello','s3.d':'Pulsa «Instalar» en cualquier certificado del catálogo.',
- 's4.t':'Confía en el perfil','s4.d':'Ajustes → General → VPN y gestión → Confiar.',
+ tick:'ZetaSign<i aria-hidden="true"></i>iOS 14+<i aria-hidden="true"></i>Instalación OTA directa<i aria-hidden="true"></i>ESign &amp; KSign<i aria-hidden="true"></i>Firma de IPA<i aria-hidden="true"></i>Verificación de certificados<i aria-hidden="true"></i>Sin computadora<i aria-hidden="true"></i>',
+ 'nav.home':'Inicio','nav.certs':'Certificados','nav.sign':'Firmar','nav.check':'Verificar',
+ 'hero.tag':'Firma de apps para iOS',
+ 'hero.sub':'Instala ESign o KSign y firma apps desde tu iPhone sin necesidad de una computadora.',
+ 'hero.dns':'Perfil DNS',
+ 'hero.notice':'El perfil añade el DNS de Cloudflare y un acceso directo a Inicio. Confirma en Ajustes.',
+ 'home.tools':'Herramientas',
+ 'home.sign':'Firmar un IPA',
+ 'home.signDesc':'Firma una app con tu certificado y tu perfil de aprovisionamiento.',
+ 'home.check':'Verificar certificado',
+ 'home.checkDesc':'Comprueba la vigencia, la revocación y la compatibilidad del perfil.',
+ 'home.certs':'Certificados',
+ 'home.certsDesc':'Descarga paquetes de certificados para ESign y KSign.',
+ 'nav.menu':'Menú',
+ 'bar.first':'Perfil DNS en Inicio',
+ 'bar.seals':'certificados',
+ 'certs.note':'Estos paquetes sirven para firmar apps. Para instalar un firmador, abre <a href="/esign">ESign</a> o <a href="/ksign">KSign</a>.',
+ 'esign.desc':'Elige un certificado de empresa para instalar ESign desde Safari en tu iPhone.',
+ 'ksign.desc':'Elige un certificado de empresa para instalar KSign desde Safari en tu iPhone.',
  'signer.eyebrow':'Firmador · OTA','signer.dl':'Descargar .ipa directo',
- 'esign.desc':'19 certificados de empresa servidos directamente desde el servidor oficial. Si un sello falla o se revoca, baja y prueba el siguiente.',
- 'ksign.desc':'19 certificados de empresa servidos directamente desde el servidor oficial. Alternativa estable: si un sello se revoca, cambia al siguiente.',
  'warn':'Estás fuera de Safari en iPhone. Los enlaces OTA <b>solo se lanzan desde Safari</b>.',
  'warn.standalone':'Estás dentro del icono de inicio (modo app). Los enlaces OTA <b>solo se lanzan desde Safari</b>: abre esta página en Safari.',
- 'bar.seals':'sellos','bar.first':'instala el perfil primero','search.ph':'Buscar empresa…','badge.new':'NUEVO','card.install':'Instalar',
+ 'search.ph':'Buscar empresa…','badge.new':'NUEVO','card.install':'Instalar',
  'sign.eyebrow':'Firma local · WASM','sign.title':'Firmar',
- 'sign.desc':'Firma un .ipa con tu propio certificado .p12 y tu perfil .mobileprovision. La firma se ejecuta en este navegador; no se sube nada tuyo.',
+ 'sign.desc':'El navegador firma tu IPA con tus archivos .p12 y .mobileprovision. Luego sube la app firmada para crear un enlace de instalación.',
  'sign.s1':'Selecciona el IPA','sign.s2':'Archivos de firma','sign.s3':'Opciones avanzadas',
  'sign.req':'Obligatorio','sign.opt':'Opcional','sign.file':'Archivo','sign.url':'URL','sign.fetch':'Traer',
  'sign.drop':'Suelta aquí el .ipa','sign.or':'o toca para buscarlo','sign.multi':'.ipa / .tipa · varios archivos',
@@ -1112,29 +1024,14 @@ es:{
  'sign.profExpired':'El perfil de aprovisionamiento está caducado. iOS rechazará la instalación.',
  'sign.profNoAppId':'Se conserva el bundle ID de la IPA. Este perfil no incluye application-identifier, así que no se pudo comprobar la compatibilidad.',
  'sign.aboutT':'Dónde se firma','sign.aboutH':'En tu dispositivo, no en un servidor',
- 'sign.aboutP':'El motor es zsign compilado a WebAssembly y se ejecuta dentro de esta página. El .p12 y el perfil no salen del teléfono. Lo único que se sube es el .ipa ya firmado, porque el instalador de iOS necesita una dirección https de la que descargarlo: va a un alojamiento temporal y caduca en 72 horas.',
+ 'sign.aboutP':'El motor de firma se ejecuta en tu navegador. El IPA firmado incluye el perfil de aprovisionamiento. ZetaSign sube el IPA firmado y su icono, si está disponible, a un servicio de alojamiento. Cualquiera con el enlace puede descargarlo. La disponibilidad depende del proveedor.',
  'sign.close':'Cerrar',
  'sign.errIpa':'Ese archivo no es un .ipa.','sign.errProv':'Ese archivo no es un .mobileprovision.','sign.errP12':'Ese archivo no es un .p12.','sign.errBundleId':'No se pudo leer el bundle ID de la IPA. Escríbelo en Opciones avanzadas e inténtalo de nuevo.',
  'sign.needAll':'Selecciona primero un IPA, el mobileprovision y el p12.',
  'sign.fetched':'Descargado','sign.errFetch':'No se pudo descargar esa URL (CORS o 404).',
- 'sign.remove':'Quitar',
- 'dns.eyebrow':'Paso cero · obligatorio','dns.title':'Perfil DNS',
- 'dns.desc':'El perfil de ZetaSign configura el DNS del dispositivo y, además, deja ZetaSign en tu pantalla de inicio con su icono, como una app. Se instala una sola vez.',
- 'panel.t':'Instalar perfil ZetaSign',
- 'panel.d':'Se genera un archivo <code>.mobileconfig</code> firmado con el nombre de ZetaSign. Contiene el ajuste de DNS y el acceso directo con icono. Tras descargarlo, iOS te pedirá confirmación en Ajustes.',
- 'panel.btn':'Descargar perfil',
- 'dns.small':'Instalación','dns.h':'Qué hacer tras descargarlo',
- 'd1.t':'Ábrelo en Safari','d1.d':'El botón debe pulsarse desde <b>Safari</b> en el iPhone. Aparecerá el aviso «Este sitio intenta descargar un perfil de configuración».',
- 'd2.t':'Permite la descarga','d2.d':'Pulsa <code>Permitir</code>. El perfil queda descargado, todavía sin instalar.',
- 'd3.t':'Ve a Ajustes','d3.d':'<code>Ajustes → General → VPN y gestión de dispositivos</code>. Verás «ZetaSign DNS» bajo «Perfil descargado».',
- 'd4.t':'Instálalo','d4.d':'Pulsa el perfil → <code>Instalar</code> → código → <code>Instalar</code> → <code>Instalar</code> otra vez.',
- 'd5.t':'Activa el DNS','d5.d':'En la misma pantalla entra en <code>DNS</code> y comprueba que el perfil está activo. Si no aparece, reinicia el iPhone.',
- 'd6.t':'Comprueba el icono','d6.d':'Al instalar el perfil, ZetaSign aparece en la pantalla de inicio con su emblema. Ábrelo desde ahí para navegar a pantalla completa.',
- 'dns.warn':'<b>Importante:</b> si quitas el perfil, las apps firmadas dejan de conectar hasta que lo reinstales. No hay que repetirlo entre instalaciones: se queda puesto.',
- 'dns.tech':'<b>Nota técnica:</b> el perfil resuelve por DNS cifrado (DoH) sobre <code>1.1.1.1</code>, que es lo que mantiene vivos los certificados de empresa cuando Apple los bloquea por DNS normal. El acceso directo se genera con la dirección de esta web, así que si cambias de dominio vuelve a descargarlo.',
+ 'sign.addMore':'+ Añadir más IPA','sign.remove':'Quitar',
  'certs.eyebrow':'Firma manual','certs.title':'Certificados .zip',
  'certs.desc':'Paquetes con <code>.p12</code> y <code>.mobileprovision</code> para importar dentro de ESign o KSign. Toca la contraseña para copiarla.',
- 'certs.note':'<b>Ojo:</b> un paquete sirve para firmar apps, no para instalar el firmador. Para el firmador usa los catálogos de <a href="/esign">ESign</a> o <a href="/ksign">KSign</a>. El perfil <a href="/dns">DNS</a> sigue siendo obligatorio.',
  'certs.small':'Paquetes','certs.h':'Descargas','certs.useSmall':'Uso','certs.useH':'Cómo se importa un paquete',
  'c1.t':'Descarga y descomprime','c1.d':'Baja el <code>.zip</code> y ábrelo en la app Archivos. Descomprime con la propia app de Archivos.',
  'c2.t':'Abre el firmador','c2.d':'En ESign o KSign entra en la sección de certificados o «Firma».',
@@ -1142,32 +1039,11 @@ es:{
  'c4.t':'Introduce la contraseña','c4.d':'La del listado de arriba. Si el paquete no tiene, se deja vacío.',
  'c5.t':'Firma tu IPA','c5.d':'Importa el IPA y fírmalo con el certificado ya cargado.',
  'note.all':'Todos los certificados','note.nopw':'Sin contraseña','note.ind':'Individual','note.indNew':'Individual · nuevo','note.noPwSpan':'sin contraseña',
- 'guide.eyebrow':'El ritual completo','guide.title':'Guía','guide.desc':'En orden y sin saltarse nada. Si algo falla, mira primero en las preguntas del final.',
- 'guide.beforeSmall':'Antes de empezar','guide.beforeH':'Instalación',
- 'g1.t':'Abre en Safari','g1.d':'Todo se hace en <b>Safari</b> desde el iPhone. Desde Instagram, TikTok, Facebook o Chrome los enlaces OTA no se disparan.',
- 'g2.t':'Instala el perfil ZetaSign','g2.d':'Ve a <a href="/dns">DNS</a> y sigue los pasos. Es obligatorio y se hace una sola vez.',
- 'g3.t':'Elige un sello','g3.d':'Entra en <a href="/esign">ESign</a> o <a href="/ksign">KSign</a> y pulsa «Instalar».',
- 'g4.t':'Confirma el diálogo','g4.d':'iOS mostrará «¿Instalar?». Pulsa <code>Instalar</code> y espera a que el icono aparezca en la pantalla de inicio.',
- 'g5.t':'Confía en el perfil','g5.d':'<code>Ajustes → General → VPN y gestión de dispositivos</code> → toca la empresa → <code>Confiar</code>.',
- 'g6.t':'Abre la app','g6.d':'Con el DNS activo y el perfil confiado, la app abre con normalidad. Ya puedes firmar tus IPA.',
- 'guide.note':'<b>Si el icono queda en gris o con «Esperando»:</b> cancela, borra el icono, comprueba que el DNS está activo y prueba otro sello.',
- 'guide.signSmall':'Firma de apps','guide.signH':'Usar el firmador',
- 'gs1.t':'Carga el certificado','gs1.d':'Descarga un paquete de <a href="/certs">Certificados</a> y descomprímelo en Archivos.',
- 'gs2.t':'Impórtalo en la app','gs2.d':'En la sección de certificados importa el <code>.p12</code> y el <code>.mobileprovision</code> con su contraseña.',
- 'gs3.t':'Firma la IPA','gs3.d':'Añade el IPA, elige el certificado y firma. Al terminar, instala el resultado.',
- 'gs4.t':'O usa el firmador web','gs4.d':'La sección <a href="/sign">Firmar</a> firma el .ipa aquí mismo y te da un botón de instalación, sin abrir ESign ni KSign.',
- 'guide.faqSmall':'Consultas al sello','guide.faqH':'Preguntas frecuentes',
- 'f1.q':'No pasa nada al pulsar «Instalar»','f1.a':'Casi siempre es una de dos: no estás en Safari, o falta el perfil DNS. Abre la página desde Safari y vuelve a intentarlo.',
- 'f2.q':'Sale «No se puede conectar con el servidor»','f2.a':'Falta el DNS o el servidor OTA está saturado. Instala el perfil, reinicia y prueba otro certificado.',
- 'f3.q':'«No se puede verificar la app» al abrirla','f3.a':'Falta el paso de confiar: <code>Ajustes → General → VPN y gestión de dispositivos → Confiar</code>.',
- 'f4.q':'¿El certificado es permanente?','f4.a':'No. Las cuentas de empresa se revocan sin aviso cuando Apple las cierra. Cuando pase, cambia de sello y vuelve a firmar.',
- 'f5.q':'¿Para qué sirve el perfil exactamente?','f5.a':'Para dos cosas: activar el DNS cifrado que deja conectar a las apps firmadas, y dejarte ZetaSign en la pantalla de inicio con su icono, como una app normal.',
- 'f6.q':'¿Funciona en iPad?','f6.a':'Sí, con iPadOS 14 o superior y siempre desde Safari.',
  'footer.disc':'&copy; 2026 <b>ZetaSign</b> · Todos los derechos reservados. Las marcas, aplicaciones y certificados de terceros pertenecen a sus respectivos titulares.',
  'modal.t':'Instalación manual','modal.p':'La instalación no se ha lanzado desde este navegador. Hazlo así:',
  'modal.1':'Abre esta página en <b>Safari</b> del iPhone.','modal.2':'Mantén pulsado el enlace de abajo y elige «Copiar».',
  'modal.3':'Pégalo en la barra de direcciones y pulsa «Ir».','modal.4':'Confirma la instalación.','modal.open':'Abrir igual',
- 'toast.copy':'Copiado','toast.pw':'Contraseña copiada','toast.profile':'Perfil generado',
+ 'toast.copy':'Copiado','toast.pw':'Contraseña copiada',
  'lang.btn':'EN','lang.aria':'Cambiar a inglés','theme.aria':'Cambiar modo oscuro',
  'chk.eyebrow':'Inspector · OCSP','chk.title':'Verificar',
  'chk.desc':'Analiza tu certificado .p12 y tu perfil .mobileprovision en tu navegador. Comprueba contraseña, clave privada, días restantes, compatibilidad y estado real en Apple (OCSP).',
@@ -1226,7 +1102,7 @@ es:{
  'chk.tEnt':'Enterprise / In-House','chk.tAdhoc':'Ad Hoc','chk.tDev':'Desarrollo','chk.tAppstore':'App Store',
  'chk.cIosDist':'iOS Distribution','chk.cIosDev':'iOS Development','chk.cAppleDist':'Apple Distribution','chk.cMacDist':'Mac / Developer ID','chk.cOther':'Firma de código',
  'chk.showUdids':'Ver los {n} UDID registrados',
- 't.home':'ZetaSign','t.esign':'ESign — ZetaSign','t.ksign':'KSign — ZetaSign','t.sign':'Firmar — ZetaSign','t.check':'Verificador — ZetaSign','t.dns':'Perfil DNS — ZetaSign','t.certs':'Certificados .zip — ZetaSign','t.guia':'Guía — ZetaSign'
+ 't.home':'ZetaSign','t.esign':'ESign — ZetaSign','t.ksign':'KSign — ZetaSign','t.sign':'Firmar — ZetaSign','t.check':'Verificador — ZetaSign','t.certs':'Certificados .zip — ZetaSign'
 }};
 const store={
  get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
@@ -1235,61 +1111,6 @@ const store={
 let LANG = store.get('zs.lang','en')==='es' ? 'es' : 'en';
 const t = k => (I18N[LANG][k] != null ? I18N[LANG][k] : k);
 window.__t = t;
-
-/* ================= ICONO PARA EL PERFIL (img.png) ================= */
-const PROFILE_ICON = '/img/img.png';
-const EMBLEM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs>
- <radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#f0573f"/><stop offset=".55" stop-color="#8f1d14"/><stop offset="1" stop-color="#2a0a06"/></radialGradient>
- <linearGradient id="i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52525c"/><stop offset=".5" stop-color="#1c1c22"/><stop offset="1" stop-color="#0c0c10"/></linearGradient>
- <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a83"/><stop offset=".5" stop-color="#ef4d3f"/><stop offset="1" stop-color="#a8231c"/></linearGradient>
-</defs>
-<rect width="512" height="512" rx="112" fill="url(#g)"/>
-<rect x="10" y="10" width="492" height="492" rx="104" fill="none" stroke="#ffffff" stroke-width="6" opacity=".35"/>
-<path d="M256 66 418 118v118c0 92-66 148-162 186-96-38-162-94-162-186V118Z" fill="url(#i)" stroke="#ff8a75" stroke-width="8"/>
-<path d="M256 92 400 138v100c0 76-54 122-144 158-90-36-144-82-144-158V138Z" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="4"/>
-<g stroke="#ffffff" stroke-width="14" stroke-linecap="round" fill="none">
- <path d="M186 372c30-76 46-132 58-186"/>
- <path d="M186 372c-16-22-22-50-16-72 10 16 22 22 32 22"/>
-</g>
-<g>
- <path d="M330 356 292 190l-12 6 40 166Z" fill="#f6efe4"/>
- <path d="M276 184h66l-6 18h-58Z" fill="url(#b)"/>
- <path d="M312 374l-16 28-16-28Z" fill="url(#b)"/>
-</g>
-<path d="M206 384c0 18-6 34 0 52 6-18 6-34 0-52ZM314 394c0 22-6 40 0 60 6-20 6-38 0-60Z" fill="url(#b)"/>
-</svg>`;
-let ICON_B64 = '';
-function svgToB64(){
-  return new Promise(res=>{
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = c.height = 512;
-      c.getContext('2d').drawImage(img, 0, 0, 512, 512);
-      res(c.toDataURL('image/png').split(',')[1]);
-    };
-    img.onerror = () => res('');
-    img.src = 'data:image/svg+xml;base64,' + btoa(EMBLEM_SVG.replace(/\n/g, ''));
-  });
-}
-async function buildIcon(){
-  let b64 = '';
-  try {
-    const r = await fetch(PROFILE_ICON, {cache: 'force-cache'});
-    if (r.ok) {
-      const blob = await r.blob();
-      const bmp = await createImageBitmap(blob);
-      const c = document.createElement('canvas');
-      c.width = c.height = 512;
-      c.getContext('2d').drawImage(bmp, 0, 0, 512, 512);
-      b64 = c.toDataURL('image/png').split(',')[1];
-    }
-  } catch(e) {}
-  if (!b64) b64 = await svgToB64();
-  ICON_B64 = b64;
-}
-buildIcon();
 
 /* ================= DATOS ================= */
 const PL = 'itms-services://?action=download-manifest&url=https://website.khoindvn.io.vn/plists/';
@@ -1366,8 +1187,8 @@ function card(d,img){
   <div class="row"><button class="install" data-url="${d.u}">${IC_DL}${t('card.install')}</button></div></div></article>`;
 }
 function renderGrids(){
-  $('#gridE').innerHTML=ESIGN.map(d=>card(d,'esign.png')).join('');
-  $('#gridK').innerHTML=KSIGN.map(d=>card(d,'ksign.png')).join('');
+  $('#gridE').innerHTML=ESIGN.map(d=>card(d,'esign-small.png')).join('');
+  $('#gridK').innerHTML=KSIGN.map(d=>card(d,'ksign-small.png')).join('');
   $('#nE').textContent=ESIGN.length; $('#nK').textContent=KSIGN.length;
 }
 function renderCerts(){
@@ -1429,13 +1250,30 @@ $('#themeBtn').onclick=()=>{
   document.documentElement.dataset.theme=next;
   document.documentElement.style.colorScheme=next==='dark'?'dark':'light';
   const m=document.querySelector('meta[name="theme-color"]');
-  if(m) m.content=next==='dark'?'#141010':'#fff8f1';
+  if(m) m.content=next==='dark'?'#0a0b0f':'#f6f7fa';
   store.set('zs.theme',next);
 };
 
 /* ================= RUTAS ================= */
-const TITLES_KEYS=['home','esign','ksign','sign','check','dns','certs','guia'];
+const TITLES_KEYS=['home','esign','ksign','sign','check','certs'];
+const menuBtn=$('#menuBtn');
+const siteLinks=$('#siteLinks');
+function setMenu(open){
+  menuBtn.setAttribute('aria-expanded',String(open));
+  siteLinks.classList.toggle('open',open);
+}
+menuBtn.onclick=()=>setMenu(!siteLinks.classList.contains('open'));
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.nav')) setMenu(false);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&siteLinks.classList.contains('open')){
+    setMenu(false);
+    menuBtn.focus();
+  }
+});
 function route(){
+  setMenu(false);
   if(location.hash&&location.hash.startsWith('#/')){
     const raw=location.hash.replace(/^#\/?/,'')||'home';
     const next=raw==='home'?'/':'/'+(TITLES_KEYS.includes(raw)?raw:'');
@@ -1445,7 +1283,11 @@ function route(){
   const h=TITLES_KEYS.includes(p)?p:'home';
   const v=document.querySelector(`[data-view="${h}"]`)||document.querySelector('[data-view="home"]');
   document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===v));
-  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('current',a.dataset.nav===h));
+  document.querySelectorAll('[data-nav]').forEach(a=>{
+    a.classList.toggle('current',a.dataset.nav===h);
+    if(a.dataset.nav===h) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
   document.title=t('t.'+h);
   window.scrollTo(0,0);
 }
@@ -1455,69 +1297,6 @@ function navigate(path){
   route();
 }
 window.__nav=navigate;
-
-/* ================= PERFIL ================= */
-function makeProfile(iconB64){
-  const U=()=> 'ZETA-'+Math.random().toString(36).slice(2,10).toUpperCase()+'-'+Date.now().toString(36).toUpperCase();
-  const web=(location.origin+'/').replace(/&/g,'&amp;');
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>PayloadContent</key>
-  <array>
-    <dict>
-      <key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
-      <key>PayloadIdentifier</key><string>io.zetasign.dns.${U()}</string>
-      <key>PayloadUUID</key><string>${U()}</string>
-      <key>PayloadVersion</key><integer>1</integer>
-      <key>PayloadDisplayName</key><string>ZetaSign DNS</string>
-      <key>PayloadDescription</key><string>Encrypted DNS for ZetaSign certificates.</string>
-      <key>PayloadOrganization</key><string>ZetaSign</string>
-      <key>DNSSettings</key>
-      <dict>
-        <key>DNSProtocol</key><string>HTTPS</string>
-        <key>ServerURL</key><string>https://cloudflare-dns.com/dns-query</string>
-        <key>ServerAddresses</key><array><string>1.1.1.1</string><string>1.0.0.1</string></array>
-      </dict>
-    </dict>
-    <dict>
-      <key>PayloadType</key><string>com.apple.webClip.managed</string>
-      <key>PayloadIdentifier</key><string>io.zetasign.clip.${U()}</string>
-      <key>PayloadUUID</key><string>${U()}</string>
-      <key>PayloadVersion</key><integer>1</integer>
-      <key>PayloadDisplayName</key><string>ZetaSign</string>
-      <key>PayloadOrganization</key><string>ZetaSign</string>
-      <key>Label</key><string>ZetaSign</string>
-      <key>URL</key><string>${web}</string>
-      <key>FullScreen</key><true/>
-      <key>Precomposed</key><true/>
-      <key>IsRemovable</key><true/>
-      ${iconB64?`<key>Icon</key><data>${iconB64}</data>`:''}
-    </dict>
-  </array>
-  <key>PayloadType</key><string>Configuration</string>
-  <key>PayloadIdentifier</key><string>io.zetasign.profile</string>
-  <key>PayloadUUID</key><string>${U()}</string>
-  <key>PayloadVersion</key><integer>1</integer>
-  <key>PayloadDisplayName</key><string>ZetaSign — DNS and shortcut</string>
-  <key>PayloadDescription</key><string>Official ZetaSign profile: enables DNS and adds the shortcut with icon.</string>
-  <key>PayloadOrganization</key><string>ZetaSign</string>
-  <key>PayloadRemovalDisallowed</key><false/>
-</dict>
-</plist>`;
-}
-$('#dlProfile').addEventListener('click', async () => {
-  const b64 = ICON_B64 || await svgToB64();
-  const xml = makeProfile(b64);
-  const blob = new Blob([xml], {type:'application/x-apple-aspen-config'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'ZetaSign.mobileconfig';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 8000);
-  toast(t('toast.profile'));
-});
 
 /* ================= AVISOS ================= */
 function setWarn(){
@@ -1548,7 +1327,7 @@ document.addEventListener('click',e=>{
   }
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
   const a=e.target.closest('a[href]');
-  if(!a||a.target||a.hasAttribute('download')) return;
+  if(!a||a.target||a.hasAttribute('download')||a.id==='dlProfile') return;
   const href=a.getAttribute('href');
   if(!href||href==='#'||href.startsWith('http')||href.startsWith('itms-services:')) return;
   try{
