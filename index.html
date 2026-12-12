@@ -67,7 +67,7 @@ img{display:block;max-width:100%}
 
 /* ticker */
 .ticker{position:relative;z-index:60;overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#f0573f,#e8402f);color:#fff;font-family:var(--h);font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;padding:8px 0}
-.ticker span{display:inline-block;padding-left:100%;animation:sl 34s linear infinite}
+.ticker span{display:inline-block;padding-left:100%;animation:sl var(--ticker-time,85s) linear infinite}
 @keyframes sl{to{transform:translateX(-100%)}}
 .ticker b{color:#ffe2b8}
 
@@ -92,7 +92,7 @@ img{display:block;max-width:100%}
 
 /* views */
 .view{display:none}
-.view.active{display:block;animation:fade .4s var(--e)}
+.view.active{display:block;animation:fade .6s var(--e)}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 
 /* hero */
@@ -103,7 +103,7 @@ img{display:block;max-width:100%}
 .drip path{fill:var(--bg)}
 .drip-top path{fill:url(#dg)}
 .drop{position:absolute;top:78px;width:9px;height:9px;border-radius:50%;background:#ffd9c9;box-shadow:0 0 10px rgba(255,255,255,.7);z-index:3}
-.drop.a{left:22%;animation:fl 5.2s 1.4s infinite}.drop.b{left:67%;animation:fl 6.6s .6s infinite}.drop.c{left:87%;animation:fl 4.4s 2.6s infinite}
+.drop.a{left:22%;animation:fl 10s 1.4s infinite}.drop.b{left:67%;animation:fl 13s .6s infinite}.drop.c{left:87%;animation:fl 9s 2.6s infinite}
 @keyframes fl{0%{transform:translateY(0) scaleY(.7);opacity:0}12%{opacity:1}70%{transform:translateY(60px) scaleY(1.5);opacity:.9}100%{transform:translateY(120px) scaleY(2.3);opacity:0}}
 .eyebrow{font-family:var(--h);font-size:10.5px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#fff2ea;display:inline-flex;align-items:center;gap:11px;margin-bottom:14px;text-shadow:0 1px 10px rgba(160,40,20,.35)}
 .eyebrow::before,.eyebrow::after{content:"";width:28px;height:2px;border-radius:2px;background:rgba(255,255,255,.65)}
@@ -118,7 +118,7 @@ h1.big{font-family:var(--d);font-weight:900;font-size:clamp(54px,12.5vw,116px);l
 .btn svg{width:14px;height:14px;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
 .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7c4a3c;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 7px var(--mint);animation:pl 2s infinite}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 7px var(--mint);animation:pl 4s infinite}
 .dot.am{background:var(--gold);box-shadow:0 0 7px var(--gold)}
 @keyframes pl{50%{opacity:.3}}
 
@@ -363,7 +363,7 @@ details.adv .inner{padding:0 18px 18px}
 .ovl .btn{width:100%;justify-content:center}
 
 @media(max-width:560px){.links{gap:12px;font-size:9.5px;letter-spacing:.04em}.brand b{font-size:21px}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.ticker span,.drop,.dot{animation:none!important}.ticker{overflow-x:auto}.ticker span{padding-left:1rem}.drop{display:none}}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
 /* ================= DARK ================= */
@@ -1380,6 +1380,19 @@ function filt(i,g){$(i).addEventListener('input',e=>{const v=e.target.value.toLo
  document.querySelectorAll(g+' .card').forEach(c=>c.style.display=c.dataset.k.includes(v)?'':'none');});}
 
 /* ================= IDIOMA: APLICAR ================= */
+const tickerText = document.querySelector('.ticker span');
+function updateTickerSpeed(){
+  const distance = tickerText.getBoundingClientRect().width;
+  if(distance) tickerText.style.setProperty('--ticker-time', (distance / 32) + 's');
+}
+if ('ResizeObserver' in window) {
+  const tickerObserver = new ResizeObserver(updateTickerSpeed);
+  tickerObserver.observe(tickerText);
+  tickerObserver.observe(tickerText.parentElement);
+} else {
+  window.addEventListener('resize', updateTickerSpeed);
+  window.addEventListener('load', updateTickerSpeed);
+}
 function applyLang(){
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n); if(v!==el.dataset.i18n) el.innerHTML=v;});
