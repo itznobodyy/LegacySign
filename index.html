@@ -33,7 +33,8 @@
 <meta property="og:site_name" content="ZetaSign">
 <meta property="og:title" content="ZetaSign">
 <meta property="og:description" content="Install ESign and KSign on your iPhone with company certificates. Own DNS profile, no PC.">
-<meta property="og:image" content="https://zetasign.vercel.app/img/og-2.png">
+<meta property="og:image" content="https://zetasign.vercel.app/img/og-2.png?v=eb08c182">
+<meta property="og:image:alt" content="ZetaSign — silver quill on a black shield with a red rim">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
@@ -42,7 +43,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ZetaSign">
 <meta name="twitter:description" content="Install ESign and KSign on your iPhone with company certificates.">
-<meta name="twitter:image" content="https://zetasign.vercel.app/img/og-2.png">
+<meta name="twitter:image" content="https://zetasign.vercel.app/img/og-2.png?v=eb08c182">
+<meta name="twitter:image:alt" content="ZetaSign — silver quill on a black shield with a red rim">
 
 <script type="importmap">
 {"imports":{"jszip":"https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm"}}
@@ -1803,7 +1805,7 @@ function openDetail(id){
   if (r.profExp && r.profExp < Date.now()) warn.push(`<div class="dwarn">${tt('sign.profExpired')}</div>`);
   if (r.profNoAppId) warn.push(`<div class="dwarn">${tt('sign.profNoAppId')}</div>`);
   box.innerHTML = `
-    <div class="dicon"><img src="${r.icon || '/img/icon.png'}" alt=""></div>
+    <div class="dicon"><img src="${r.icon || '/img/zeta-logo-192.png'}" alt=""></div>
     <h3>${esc(r.name)}</h3>
     <p class="dv">v${esc(r.ver || '1.0')}${r.build && r.build !== r.ver ? ' · ' + esc(r.build) : ''}</p>
     <p class="db">${esc(r.bid || '')}</p>
@@ -1913,7 +1915,6 @@ el('signGo').addEventListener('click', async () => {
         const up = await upload(new File([rec.blob], rec.fileName), tt('sign.uploading'));
         rec.ipaRaw = up.url;
 
-        rec.iconUrl = location.origin + '/img/icon.png';
         if (rec.iconBlob){
           try { rec.iconUrl = (await upload(new File([rec.iconBlob], 'icon.png', { type:'image/png' }), tt('sign.prep'), up.host)).url; } catch(e){}
         }

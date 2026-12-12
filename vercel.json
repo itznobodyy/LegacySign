@@ -17,6 +17,7 @@
     { "source": "/guia", "destination": "/", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/img/icon.png", "destination": "/img/zeta-logo-192.png" },
     { "source": "/esign", "destination": "/index.html" },
     { "source": "/ksign", "destination": "/index.html" },
     { "source": "/sign", "destination": "/index.html" },

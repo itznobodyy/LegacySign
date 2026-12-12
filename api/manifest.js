@@ -4,7 +4,9 @@ module.exports = (req, res) => {
 
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
   const origin = 'https://' + (req.headers['x-forwarded-host'] || req.headers.host);
-  const img = icon && /^https:\/\//.test(icon) ? icon : origin + '/img/icon.png';
+  const appIcon = icon && /^https:\/\//.test(icon) ? icon : null;
+  const img = appIcon || origin + '/img/zeta-logo-192.png';
+  const fullSize = appIcon || origin + '/img/zeta-logo.png';
 
   const plist = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -12,7 +14,7 @@ module.exports = (req, res) => {
 <key>assets</key><array>
 <dict><key>kind</key><string>software-package</string><key>url</key><string>${esc(ipa)}</string></dict>
 <dict><key>kind</key><string>display-image</string><key>url</key><string>${esc(img)}</string></dict>
-<dict><key>kind</key><string>full-size-image</string><key>url</key><string>${esc(img)}</string></dict>
+<dict><key>kind</key><string>full-size-image</string><key>url</key><string>${esc(fullSize)}</string></dict>
 </array>
 <key>metadata</key><dict>
 <key>bundle-identifier</key><string>${esc(bid)}</string>
