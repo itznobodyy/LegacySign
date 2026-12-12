@@ -5,10 +5,10 @@
   },
   "headers": [
     {
-      "source": "/ZetaSign.mobileconfig",
+      "source": "/LegacySign.mobileconfig",
       "headers": [
         { "key": "Content-Type", "value": "application/x-apple-aspen-config" },
-        { "key": "Content-Disposition", "value": "inline; filename=\"ZetaSign.mobileconfig\"" }
+        { "key": "Content-Disposition", "value": "inline; filename=\"LegacySign.mobileconfig\"" }
       ]
     }
   ],
@@ -17,7 +17,7 @@
     { "source": "/guia", "destination": "/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/img/icon.png", "destination": "/img/zeta-logo-192.png" },
+    { "source": "/img/icon.png", "destination": "/img/legacysign-logo-192.png" },
     { "source": "/esign", "destination": "/index.html" },
     { "source": "/ksign", "destination": "/index.html" },
     { "source": "/sign", "destination": "/index.html" },

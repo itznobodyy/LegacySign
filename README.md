@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/ZetaSign-iOS%20Signing-8B5CF6?style=for-the-badge&logo=apple&logoColor=white" />
+  <img src="https://img.shields.io/badge/LegacySign-iOS%20Signing-8B5CF6?style=for-the-badge&logo=apple&logoColor=white" />
   <img src="https://img.shields.io/badge/Plataforma-iOS-111827?style=for-the-badge&logo=ios&logoColor=white" />
   <img src="https://img.shields.io/badge/Despliegue-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
   <img src="https://img.shields.io/badge/Estado-Activo-22C55E?style=for-the-badge" />
@@ -11,19 +11,19 @@
   Una experiencia moderna, rápida y sencilla. Todo en un solo lugar.
 </p>
 <p align="center">
-  <a href="https://zetasign.vercel.app/esign">
-    <img src="https://img.shields.io/badge/🚀_Abrir_ZetaSign-Visitar_Web-7C3AED?style=for-the-badge" />
+  <a href="https://sign.legacyhost.online/esign">
+    <img src="https://img.shields.io/badge/🚀_Abrir_LegacySign-Visitar_Web-7C3AED?style=for-the-badge" />
   </a>
-  <a href="https://github.com/itznobodyy/ZetaSing">
+  <a href="./">
     <img src="https://img.shields.io/badge/GitHub-Repositorio-181717?style=for-the-badge&logo=github" />
   </a>
 </p>
 
 ⸻
 
-🌌 ¿Qué es ZetaSign?
+🌌 ¿Qué es LegacySign?
 
-ZetaSign es una plataforma diseñada para reunir herramientas, recursos y métodos de instalación relacionados con iOS en una interfaz moderna y fácil de utilizar.
+LegacySign es una plataforma diseñada para reunir herramientas, recursos y métodos de instalación relacionados con iOS en una interfaz moderna y fácil de utilizar.
 
 Su objetivo es ofrecer una experiencia limpia, intuitiva y accesible, permitiendo encontrar diferentes opciones desde un mismo sitio, sin complicaciones ni navegación innecesaria.
 
@@ -61,7 +61,7 @@ Explora la sección de KSign y sus opciones correspondientes.
 <details>
 <summary>🌐 <b>Inicio</b></summary>
 
-El botón «Perfil DNS» de Inicio descarga ZetaSign.mobileconfig. El perfil configura el DNS de Cloudflare y añade un acceso directo a ZetaSign. La instalación se confirma en Ajustes de iOS.
+El botón «Perfil DNS» de Inicio descarga LegacySign.mobileconfig. El perfil configura el DNS de Cloudflare y añade un acceso directo a LegacySign. La instalación se confirma en Ajustes de iOS.
 
 </details>
 <details>
@@ -77,7 +77,7 @@ Consulta los recursos disponibles para los procesos de firma manual.
 
 01 — Accede a la plataforma
 
-Visita ZetaSign desde tu dispositivo.
+Visita LegacySign desde tu dispositivo.
 
 02 — Explora las secciones
 
@@ -95,7 +95,7 @@ Continúa siguiendo las instrucciones que aparezcan en tu dispositivo.
 
 🎨 Diseño y experiencia
 
-ZetaSign está pensado para ofrecer una experiencia visual moderna sin sacrificar la facilidad de uso.
+LegacySign está pensado para ofrecer una experiencia visual moderna sin sacrificar la facilidad de uso.
 
 * 🌑 Estética oscura — Una interfaz limpia y agradable.
 * 💜 Identidad visual — Estilo moderno con personalidad propia.
@@ -119,11 +119,11 @@ Tecnología	Uso
 🚀 Enlaces
 
 <p align="center">
-  <a href="https://zetasign.vercel.app/esign">
-    <img src="https://img.shields.io/badge/🌐_Sitio_Web-Visitar_ZetaSign-8B5CF6?style=for-the-badge" />
+  <a href="https://sign.legacyhost.online/esign">
+    <img src="https://img.shields.io/badge/🌐_Sitio_Web-Visitar_LegacySign-8B5CF6?style=for-the-badge" />
   </a>
   &nbsp;
-  <a href="https://github.com/itznobodyy/ZetaSing">
+  <a href="./">
     <img src="https://img.shields.io/badge/💻_GitHub-Ver_repositorio-24292F?style=for-the-badge" />
   </a>
 </p>

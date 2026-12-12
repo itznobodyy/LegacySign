@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZetaSign</title>
-<meta name="description" content="ZetaSign: OTA install of ESign and KSign with company certificates for iPhone. No PC.">
+<title>LegacySign</title>
+<meta name="description" content="LegacySign: OTA install of ESign and KSign with company certificates for iPhone. No PC.">
 <meta name="theme-color" content="#0a0b0f">
 <script>
 (function(){try{
@@ -19,32 +19,32 @@
 </script>
 
 <!-- ====== ICONOS ====== -->
-<link rel="icon" type="image/png" sizes="32x32" href="/img/zeta-logo-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/img/zeta-logo-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/img/zeta-logo-180.png">
-<link rel="preload" as="image" href="/img/zeta-logo-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/legacysign-logo-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/legacysign-logo-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/legacysign-logo-180.png">
+<link rel="preload" as="image" href="/img/legacysign-logo-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="ZetaSign">
+<meta name="apple-mobile-web-app-title" content="LegacySign">
 <meta name="mobile-web-app-capable" content="yes">
 
 <!-- ====== OPEN GRAPH ====== -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ZetaSign">
-<meta property="og:title" content="ZetaSign">
+<meta property="og:site_name" content="LegacySign">
+<meta property="og:title" content="LegacySign">
 <meta property="og:description" content="Install ESign and KSign on your iPhone with company certificates. Own DNS profile, no PC.">
-<meta property="og:image" content="https://zetasign.vercel.app/img/og-2.png?v=eb08c182">
-<meta property="og:image:alt" content="ZetaSign — silver quill on a black shield with a red rim">
+<meta property="og:image" content="https://sign.legacyhost.online/img/og-2.png?v=fe6fbe3e">
+<meta property="og:image:alt" content="LegacySign — silver quill on a black shield with a red rim">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:url" content="https://zetasign.vercel.app/">
-<link rel="canonical" href="https://zetasign.vercel.app/">
+<meta property="og:url" content="https://sign.legacyhost.online/">
+<link rel="canonical" href="https://sign.legacyhost.online/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ZetaSign">
+<meta name="twitter:title" content="LegacySign">
 <meta name="twitter:description" content="Install ESign and KSign on your iPhone with company certificates.">
-<meta name="twitter:image" content="https://zetasign.vercel.app/img/og-2.png?v=eb08c182">
-<meta name="twitter:image:alt" content="ZetaSign — silver quill on a black shield with a red rim">
+<meta name="twitter:image" content="https://sign.legacyhost.online/img/og-2.png?v=fe6fbe3e">
+<meta name="twitter:image:alt" content="LegacySign — silver quill on a black shield with a red rim">
 
 <script type="importmap">
 {"imports":{"jszip":"https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm"}}
@@ -197,6 +197,11 @@ button{font-family:inherit}
   .hero-copy>p{font-size:15px}
   .tools{gap:6px}
   .shortcut{padding:17px;column-gap:12px}
+}
+
+@media(max-width:350px){
+  .brand b{font-size:17px}
+  .hero h1{font-size:15vw}
 }
 
 @media(max-width:490px) and (max-height:680px){
@@ -535,7 +540,7 @@ details.adv .inner{padding:0 18px 18px}
 
 <nav class="nav">
  <div class="nav-inner">
-  <a class="brand" href="/" data-nav="home"><img class="sigil" src="/img/zeta-logo-192.png" alt="" width="35" height="38" fetchpriority="high" decoding="async"><b>ZetaSign</b></a>
+  <a class="brand" href="/" data-nav="home"><img class="sigil" src="/img/legacysign-logo-192.png" alt="" width="35" height="38" fetchpriority="high" decoding="async"><b>LegacySign</b></a>
   <div class="links" id="siteLinks">
     <a href="/" data-nav="home" data-i18n="nav.home">Home</a>
     <a href="/esign" data-nav="esign">ESign</a>
@@ -560,17 +565,17 @@ details.adv .inner{padding:0 18px 18px}
     <header class="hero">
       <div class="hero-layout">
         <div class="art" aria-hidden="true">
-          <img src="/img/zeta-hero.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+          <img src="/img/legacysign-hero.jpg" width="1536" height="1024" alt="" fetchpriority="high">
           <i></i><i></i><i></i><i></i><i></i>
         </div>
         <div class="hero-copy">
           <div class="kicker"><span class="pulse"></span><span data-i18n="hero.tag">App signing for iOS</span><span class="compat">iOS 14+</span></div>
-          <h1>Zeta<span>Sign</span></h1>
+          <h1>Legacy<span>Sign</span></h1>
           <p data-i18n="hero.sub">Install ESign or KSign and sign apps directly on your iPhone. No computer needed.</p>
           <div class="launch">
             <a class="launch-primary" href="/esign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>ESign</a>
             <a href="/ksign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>KSign</a>
-            <a id="dlProfile" href="/ZetaSign.mobileconfig" aria-describedby="profileInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5 5.4-5 13.6 0 19 5-5.4 5-13.6 0-19Z"/></svg><span data-i18n="hero.dns">DNS profile</span></a>
+            <a id="dlProfile" href="/LegacySign.mobileconfig" aria-describedby="profileInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5 5.4-5 13.6 0 19 5-5.4 5-13.6 0-19Z"/></svg><span data-i18n="hero.dns">DNS profile</span></a>
           </div>
           <div id="profileInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg><span data-i18n="hero.notice">The profile adds Cloudflare DNS and a Home Screen shortcut. Confirm in Settings.</span></div>
         </div>
@@ -736,7 +741,7 @@ details.adv .inner{padding:0 18px 18px}
       <div class="detail" id="detailBox"></div>
 
       <div class="head" style="margin-top:36px"><h2><small data-i18n="sign.aboutT">Where it runs</small><span data-i18n="sign.aboutH">On your device, not on a server</span></h2></div>
-      <p style="color:var(--muted);font-size:15.5px" data-i18n="sign.aboutP">The signing engine runs in your browser. The signed IPA includes the provisioning profile. ZetaSign uploads the signed IPA and, if available, its icon to a hosting provider. Anyone with the link can download it. Availability depends on the provider.</p>
+      <p style="color:var(--muted);font-size:15.5px" data-i18n="sign.aboutP">The signing engine runs in your browser. The signed IPA includes the provisioning profile. LegacySign uploads the signed IPA and, if available, its icon to a hosting provider. Anyone with the link can download it. Availability depends on the provider.</p>
     </div>
   </div>
 
@@ -822,9 +827,9 @@ details.adv .inner{padding:0 18px 18px}
 </main>
 
 <footer>
-  <div class="fb">ZetaSign</div>
+  <div class="fb">LegacySign</div>
   <div class="fl"><a href="/" data-i18n="nav.home">Home</a><a href="/esign">ESign</a><a href="/ksign">KSign</a><a href="/sign" data-i18n="nav.sign">Sign</a><a href="/check" data-i18n="nav.check">Check</a><a href="/certs" data-i18n="nav.certs">Certificates</a></div>
-  <p class="disc" data-i18n="footer.disc">&copy; 2026 <b>ZetaSign</b> · All rights reserved. Third-party trademarks, apps and certificates belong to their respective owners.</p>
+  <p class="disc" data-i18n="footer.disc">&copy; 2026 <b>LegacySign</b> · All rights reserved. Third-party trademarks, apps and certificates belong to their respective owners.</p>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
@@ -851,7 +856,7 @@ details.adv .inner{padding:0 18px 18px}
 /* ================= IDIOMA ================= */
 const I18N = {
 en:{
- tick:'ZetaSign<i aria-hidden="true"></i>iOS 14+<i aria-hidden="true"></i>Direct OTA install<i aria-hidden="true"></i>ESign &amp; KSign<i aria-hidden="true"></i>IPA signing<i aria-hidden="true"></i>Certificate checker<i aria-hidden="true"></i>No computer needed<i aria-hidden="true"></i>',
+ tick:'LegacySign<i aria-hidden="true"></i>iOS 14+<i aria-hidden="true"></i>Direct OTA install<i aria-hidden="true"></i>ESign &amp; KSign<i aria-hidden="true"></i>IPA signing<i aria-hidden="true"></i>Certificate checker<i aria-hidden="true"></i>No computer needed<i aria-hidden="true"></i>',
  'nav.home':'Home','nav.certs':'Certificates','nav.sign':'Sign','nav.check':'Check',
  'hero.tag':'App signing for iOS',
  'hero.sub':'Install ESign or KSign and sign apps directly on your iPhone. No computer needed.',
@@ -892,13 +897,13 @@ en:{
  'sign.installApp':'Install app','sign.downloadIpa':'Download IPA','sign.qr':'QR code',
  'sign.copyUrl':'Copy URL','sign.copyDl':'Copy DL link',
  'sign.otaNote':'Open this page on your iOS device to install via OTA.',
- 'sign.signedWith':'Signed with ZetaSign','sign.statusOk':'Ready','sign.statusFail':'Failed',
+ 'sign.signedWith':'Signed with LegacySign','sign.statusOk':'Ready','sign.statusFail':'Failed',
  'sign.errUpload':'Could not host the file. You can still download it.',
  'sign.retry':'Retry','sign.errHost':'Could not upload the file. Check your connection and tap retry on the item.',
  'sign.profExpired':'The provisioning profile is expired. iOS will reject the install.',
  'sign.profNoAppId':'The IPA bundle ID is preserved. This profile has no application-identifier, so compatibility could not be checked.',
  'sign.aboutT':'Where it runs','sign.aboutH':'On your device, not on a server',
- 'sign.aboutP':'The signing engine runs in your browser. The signed IPA includes the provisioning profile. ZetaSign uploads the signed IPA and, if available, its icon to a hosting provider. Anyone with the link can download it. Availability depends on the provider.',
+ 'sign.aboutP':'The signing engine runs in your browser. The signed IPA includes the provisioning profile. LegacySign uploads the signed IPA and, if available, its icon to a hosting provider. Anyone with the link can download it. Availability depends on the provider.',
  'sign.close':'Close',
  'sign.errIpa':'That file is not an .ipa.','sign.errProv':'That file is not a .mobileprovision.','sign.errP12':'That file is not a .p12.','sign.errBundleId':'Could not read the IPA bundle ID. Enter it in Advanced options and try again.',
  'sign.needAll':'Select an IPA, the mobileprovision and the p12 first.',
@@ -913,7 +918,7 @@ en:{
  'c4.t':'Enter the password','c4.d':'The one in the list above. If the package has none, leave it empty.',
  'c5.t':'Sign your IPA','c5.d':'Import the IPA and sign it with the certificate already loaded.',
  'note.all':'All certificates','note.nopw':'No password','note.ind':'Individual','note.indNew':'Individual · new','note.noPwSpan':'no password',
- 'footer.disc':'&copy; 2026 <b>ZetaSign</b> · All rights reserved. Third-party trademarks, apps and certificates belong to their respective owners.',
+ 'footer.disc':'&copy; 2026 <b>LegacySign</b> · All rights reserved. Third-party trademarks, apps and certificates belong to their respective owners.',
  'modal.t':'Manual install','modal.p':'The install did not launch from this browser. Do it like this:',
  'modal.1':'Open this page in <b>Safari</b> on the iPhone.','modal.2':'Press and hold the link below and choose "Copy".',
  'modal.3':'Paste it in the address bar and tap "Go".','modal.4':'Confirm the install.','modal.open':'Open anyway',
@@ -976,10 +981,10 @@ en:{
  'chk.tEnt':'Enterprise / In-House','chk.tAdhoc':'Ad Hoc','chk.tDev':'Development','chk.tAppstore':'App Store',
  'chk.cIosDist':'iOS Distribution','chk.cIosDev':'iOS Development','chk.cAppleDist':'Apple Distribution','chk.cMacDist':'Mac / Developer ID','chk.cOther':'Code Signing',
  'chk.showUdids':'View {n} registered UDIDs',
- 't.home':'ZetaSign','t.esign':'ESign — ZetaSign','t.ksign':'KSign — ZetaSign','t.sign':'Sign — ZetaSign','t.check':'Cert Checker — ZetaSign','t.certs':'Certificates .zip — ZetaSign'
+ 't.home':'LegacySign','t.esign':'ESign — LegacySign','t.ksign':'KSign — LegacySign','t.sign':'Sign — LegacySign','t.check':'Cert Checker — LegacySign','t.certs':'Certificates .zip — LegacySign'
 },
 es:{
- tick:'ZetaSign<i aria-hidden="true"></i>iOS 14+<i aria-hidden="true"></i>Instalación OTA directa<i aria-hidden="true"></i>ESign &amp; KSign<i aria-hidden="true"></i>Firma de IPA<i aria-hidden="true"></i>Verificación de certificados<i aria-hidden="true"></i>Sin computadora<i aria-hidden="true"></i>',
+ tick:'LegacySign<i aria-hidden="true"></i>iOS 14+<i aria-hidden="true"></i>Instalación OTA directa<i aria-hidden="true"></i>ESign &amp; KSign<i aria-hidden="true"></i>Firma de IPA<i aria-hidden="true"></i>Verificación de certificados<i aria-hidden="true"></i>Sin computadora<i aria-hidden="true"></i>',
  'nav.home':'Inicio','nav.certs':'Certificados','nav.sign':'Firmar','nav.check':'Verificar',
  'hero.tag':'Firma de apps para iOS',
  'hero.sub':'Instala ESign o KSign y firma apps desde tu iPhone sin necesidad de una computadora.',
@@ -1020,13 +1025,13 @@ es:{
  'sign.installApp':'Instalar app','sign.downloadIpa':'Descargar IPA','sign.qr':'Código QR',
  'sign.copyUrl':'Copiar URL','sign.copyDl':'Copiar enlace de descarga',
  'sign.otaNote':'Abre esta página en tu dispositivo iOS para instalar por OTA.',
- 'sign.signedWith':'Firmado con ZetaSign','sign.statusOk':'Listo','sign.statusFail':'Falló',
+ 'sign.signedWith':'Firmado con LegacySign','sign.statusOk':'Listo','sign.statusFail':'Falló',
  'sign.errUpload':'No se pudo alojar el archivo. Aún puedes descargarlo.',
  'sign.retry':'Reintentar','sign.errHost':'No se pudo subir el archivo. Revisa la conexión y toca reintentar en el elemento.',
  'sign.profExpired':'El perfil de aprovisionamiento está caducado. iOS rechazará la instalación.',
  'sign.profNoAppId':'Se conserva el bundle ID de la IPA. Este perfil no incluye application-identifier, así que no se pudo comprobar la compatibilidad.',
  'sign.aboutT':'Dónde se firma','sign.aboutH':'En tu dispositivo, no en un servidor',
- 'sign.aboutP':'El motor de firma se ejecuta en tu navegador. El IPA firmado incluye el perfil de aprovisionamiento. ZetaSign sube el IPA firmado y su icono, si está disponible, a un servicio de alojamiento. Cualquiera con el enlace puede descargarlo. La disponibilidad depende del proveedor.',
+ 'sign.aboutP':'El motor de firma se ejecuta en tu navegador. El IPA firmado incluye el perfil de aprovisionamiento. LegacySign sube el IPA firmado y su icono, si está disponible, a un servicio de alojamiento. Cualquiera con el enlace puede descargarlo. La disponibilidad depende del proveedor.',
  'sign.close':'Cerrar',
  'sign.errIpa':'Ese archivo no es un .ipa.','sign.errProv':'Ese archivo no es un .mobileprovision.','sign.errP12':'Ese archivo no es un .p12.','sign.errBundleId':'No se pudo leer el bundle ID de la IPA. Escríbelo en Opciones avanzadas e inténtalo de nuevo.',
  'sign.needAll':'Selecciona primero un IPA, el mobileprovision y el p12.',
@@ -1041,7 +1046,7 @@ es:{
  'c4.t':'Introduce la contraseña','c4.d':'La del listado de arriba. Si el paquete no tiene, se deja vacío.',
  'c5.t':'Firma tu IPA','c5.d':'Importa el IPA y fírmalo con el certificado ya cargado.',
  'note.all':'Todos los certificados','note.nopw':'Sin contraseña','note.ind':'Individual','note.indNew':'Individual · nuevo','note.noPwSpan':'sin contraseña',
- 'footer.disc':'&copy; 2026 <b>ZetaSign</b> · Todos los derechos reservados. Las marcas, aplicaciones y certificados de terceros pertenecen a sus respectivos titulares.',
+ 'footer.disc':'&copy; 2026 <b>LegacySign</b> · Todos los derechos reservados. Las marcas, aplicaciones y certificados de terceros pertenecen a sus respectivos titulares.',
  'modal.t':'Instalación manual','modal.p':'La instalación no se ha lanzado desde este navegador. Hazlo así:',
  'modal.1':'Abre esta página en <b>Safari</b> del iPhone.','modal.2':'Mantén pulsado el enlace de abajo y elige «Copiar».',
  'modal.3':'Pégalo en la barra de direcciones y pulsa «Ir».','modal.4':'Confirma la instalación.','modal.open':'Abrir igual',
@@ -1104,7 +1109,7 @@ es:{
  'chk.tEnt':'Enterprise / In-House','chk.tAdhoc':'Ad Hoc','chk.tDev':'Desarrollo','chk.tAppstore':'App Store',
  'chk.cIosDist':'iOS Distribution','chk.cIosDev':'iOS Development','chk.cAppleDist':'Apple Distribution','chk.cMacDist':'Mac / Developer ID','chk.cOther':'Firma de código',
  'chk.showUdids':'Ver los {n} UDID registrados',
- 't.home':'ZetaSign','t.esign':'ESign — ZetaSign','t.ksign':'KSign — ZetaSign','t.sign':'Firmar — ZetaSign','t.check':'Verificador — ZetaSign','t.certs':'Certificados .zip — ZetaSign'
+ 't.home':'LegacySign','t.esign':'ESign — LegacySign','t.ksign':'KSign — LegacySign','t.sign':'Firmar — LegacySign','t.check':'Verificador — LegacySign','t.certs':'Certificados .zip — LegacySign'
 }};
 const store={
  get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
@@ -1805,7 +1810,7 @@ function openDetail(id){
   if (r.profExp && r.profExp < Date.now()) warn.push(`<div class="dwarn">${tt('sign.profExpired')}</div>`);
   if (r.profNoAppId) warn.push(`<div class="dwarn">${tt('sign.profNoAppId')}</div>`);
   box.innerHTML = `
-    <div class="dicon"><img src="${r.icon || '/img/zeta-logo-192.png'}" alt=""></div>
+    <div class="dicon"><img src="${r.icon || '/img/legacysign-logo-192.png'}" alt=""></div>
     <h3>${esc(r.name)}</h3>
     <p class="dv">v${esc(r.ver || '1.0')}${r.build && r.build !== r.ver ? ' · ' + esc(r.build) : ''}</p>
     <p class="db">${esc(r.bid || '')}</p>
@@ -1822,7 +1827,7 @@ function openDetail(id){
     </div>
     <div class="qrbox" id="dQrBox"><img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=460x460&margin=8&data=${encodeURIComponent(install)}"></div>
     <p class="dnote">${tt('sign.otaNote')}</p>
-    <p class="dbrand">${tt('sign.signedWith').replace('ZetaSign', '<b>ZetaSign</b>')}</p>
+    <p class="dbrand">${tt('sign.signedWith').replace('LegacySign', '<b>LegacySign</b>')}</p>
     <button class="dback" id="dBack">&lsaquo; ${tt('sign.back')}</button>`;
   box.classList.add('on');
 
@@ -2772,7 +2777,7 @@ function renderCheckResult(res){
 
   el('chkCopySum').onclick = () => {
     const lines = [
-      `ZetaSign · ${statusTxt}`,
+      `LegacySign · ${statusTxt}`,
       `Cert: ${titleName}`,
       cert && cert.teamId ? `Team ID: ${cert.teamId}` : '',
       ocsp ? `OCSP: ${ocsp.status}${ocsp.revocationTime ? ' (' + fmtDateTime(new Date(ocsp.revocationTime)) + ')' : ''}` : '',
