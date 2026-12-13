@@ -11,7 +11,7 @@
   Una experiencia moderna, rápida y sencilla. Todo en un solo lugar.
 </p>
 <p align="center">
-  <a href="https://sign.legacyhost.online/esign">
+  <a href="https://legacyhost.online/esign">
     <img src="https://img.shields.io/badge/🚀_Abrir_LegacySign-Visitar_Web-7C3AED?style=for-the-badge" />
   </a>
   <a href="./">
@@ -119,7 +119,7 @@ Tecnología	Uso
 🚀 Enlaces
 
 <p align="center">
-  <a href="https://sign.legacyhost.online/esign">
+  <a href="https://legacyhost.online/esign">
     <img src="https://img.shields.io/badge/🌐_Sitio_Web-Visitar_LegacySign-8B5CF6?style=for-the-badge" />
   </a>
   &nbsp;

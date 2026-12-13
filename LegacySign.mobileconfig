@@ -27,7 +27,7 @@
       <key>PayloadDisplayName</key><string>LegacySign</string>
       <key>PayloadOrganization</key><string>LegacySign</string>
       <key>Label</key><string>LegacySign</string>
-      <key>URL</key><string>https://sign.legacyhost.online/</string>
+      <key>URL</key><string>https://legacyhost.online/</string>
       <key>FullScreen</key><true/>
       <key>Precomposed</key><true/>
       <key>IsRemovable</key><true/>
